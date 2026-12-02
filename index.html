@@ -415,7 +415,7 @@ const products = [
   },
   {
     name: "MacBook Pro 13\" — Chip M1",
-    price: "$900.000",
+    price: "$800.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Chip Apple M1, 512 GB SSD. Pantalla Retina, batería y rendimiento excelentes.",
     about: "La MacBook Pro de 13\" con chip Apple M1 combina un rendimiento muy alto con una batería de larguísima duración. Es ideal para trabajar, estudiar, editar fotos y video o programar, y se mantiene rápida y silenciosa incluso con tareas pesadas.",
@@ -683,6 +683,23 @@ const products = [
     ],
     stock: true
   },
+  {
+    name: "iMac 24\" Retina 4.5K — Chip M4",
+    price: "$2.000.000",
+    badge: "great", badgeText: "Como nuevo",
+    desc: "iMac de 24\" con pantalla Retina 4.5K, chip M4, 16 GB RAM, 256 GB SSD. Color Plata.",
+    about: "El iMac de 24\" con chip M4 reúne en una sola pieza la computadora, una pantalla Retina 4,5K y un diseño ultradelgado. Es ideal para trabajar, estudiar, editar fotos y video o llenar de color el escritorio, y se ve impecable en cualquier ambiente.",
+    features: ["Medidas: 46,1 cm de alto × 54,7 cm de ancho × 14,7 cm de profundidad (con base)", "Chip Apple M4", "16 GB de memoria RAM", "256 GB de almacenamiento SSD", "Pantalla Retina 4,5K de 24\" (4480 × 2520)", "Cámara de 12 MP con Encuadre centrado", "Sistema de 6 altavoces con audio espacial", "Color plata", "Incluye teclado, mouse y cables originales (sin caja)"],
+    condition: "Usado con cuidado y se nota. Pantalla, teclado, mouse y cables en perfecto estado, sin una marca. No tiene caja pero viene con todo lo original.",
+    images: [
+      "imac/1.jpeg",
+      "imac/WhatsApp Image 2026-06-29 at 13.07.13.jpeg",
+      "imac/WhatsApp Image 2026-06-29 at 13.07.14.jpeg",
+      "imac/WhatsApp Image 2026-06-29 at 13.07.142.jpeg",
+      "imac/imac-screenshot-1.png",
+      "imac/imac-screenshot-2.png",
+    ]
+  },
 ];
 
 function slug(n) {
@@ -722,7 +739,7 @@ function buildCard(p, idx) {
 }
 
 const CATS = [
-  { id: 'tecnologia',   name: 'Tecnología',        items: ['MacBook', 'iPhone', 'Apple Pencil', 'Funda con Teclado', 'Magic Keyboard', 'DJI'] },
+  { id: 'tecnologia',   name: 'Tecnología',        items: ['MacBook', 'iPhone', 'Apple Pencil', 'Funda con Teclado', 'Magic Keyboard', 'DJI', 'iMac'] },
   { id: 'jardin',       name: 'Jardín',            items: ['Cortacésped', 'Bordeadora', 'Tijera Recortasetos', 'Pala Cuadrada', 'Extractor de Maleza', 'Juego 6 Sillas', 'Hidrolavadora'] },
   { id: 'deportes',     name: 'Deportes y bicis',  items: ['Bicicleta'] },
   { id: 'hogar',        name: 'Hogar',             items: ['Cafetera', 'Roomba', 'Braava', 'Colchón', 'Lavarropas', 'Dispenser', 'Horno Eléctrico', 'Microondas'] },
