@@ -218,6 +218,16 @@
     .mini .mp { font-size:1rem; font-weight:600; }
     .mini .mn { font-size:0.75rem; color:#555; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
+    .card.sold { pointer-events: none; cursor: default; user-select: none; }
+    .card.sold:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card.sold .g-nav, .card.sold .g-dots { display: none; }
+    .card.sold .gallery img { filter: grayscale(1); opacity: 0.55; }
+    .card.sold .gallery img.active { opacity: 0.55; }
+    .card.sold .price { color:#888; text-decoration:line-through; }
+    .sold-tag { position:absolute; top:10px; left:0; background:#d93025; color:#fff; font-weight:700; font-size:0.78rem; letter-spacing:0.5px; padding:5px 14px 5px 10px; border-radius:0 99px 99px 0; z-index:3; pointer-events:none; }
+    .btn-sold { display:block; text-align:center; font-weight:600; font-size:0.82rem; padding:9px 12px; border-radius:6px; background:#eee; color:#888; cursor:not-allowed; }
+    .d-sold { display:block; text-align:center; font-weight:700; font-size:1rem; padding:14px; border-radius:8px; background:#eee; color:#888; }
+    .d-price.sold { text-decoration:line-through; color:#888; }
     .gallery.contain { background:#fff; }
     .gallery.contain img { object-fit:contain; }
     .d-note { font-size:0.78rem; color:#8a6d00; background:#fff8e1; border-radius:6px; padding:8px 10px; line-height:1.4; }
@@ -291,7 +301,7 @@
     .buybar { display: none; }
     @media (max-width: 860px) {
       body.view-detail .buybar { display: flex; align-items: center; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #e0e0e0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
-      .d-buy.inline { display: none; }
+      .d-buy.inline, .d-sold.inline { display: none; }
       .buybar .bp { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
       .buybar a { flex: 1; text-align: center; background: #25D366; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 12px; border-radius: 8px; }
     }
@@ -604,7 +614,7 @@ const products = [
   },
   {
     name: "Lavarropas Whirlpool 10 kg — 1400 rpm",
-    price: "$300.000",
+    price: "$200.000",
     badge: "good", badgeText: "4 años de uso",
     desc: "Lavarropas Whirlpool de carga frontal con motor Inverter, capacidad de 10 kg y centrifugado de 1400 rpm.",
     about: "Lavarropas Whirlpool de gran capacidad, ideal para familias numerosas o para lavar prendas voluminosas en una sola tanda, con un centrifugado potente que deja la ropa más seca.",
@@ -640,6 +650,7 @@ const products = [
     images: [
       "dispenser/1.jpg",
     ],
+    sold: true,
     stock: true
   },
   {
@@ -695,16 +706,17 @@ function buildCard(p, idx) {
     <div class="g-dots">${dots}</div>`;
   const bc = p.badge === 'great' ? 'badge-great' : 'badge-good';
   return `
-  <div class="card" onclick="openProduct('${p.slug}')">
+  <div class="card${p.sold?' sold':''}"${p.sold ? ' aria-disabled="true"' : ` onclick="openProduct('${p.slug}')"`}>
     <div class="gallery${single?' single':''}${p.stock?' contain':''}" data-idx="${idx}" data-cur="0">
+      ${p.sold ? '<span class="sold-tag">VENDIDO</span>' : ''}
       ${imgs}${nav}
     </div>
     <div class="body">
       <div class="price">${p.price}</div>
       <div class="name">${p.name}</div>
       <span class="badge ${bc}">${p.badgeText}</span>
-      <a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>
-      <a class="cta" href="${waLink(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 <span class="lg">Contactar por </span>WhatsApp</a>
+      ${p.sold ? '' : `<a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>`}
+      ${p.sold ? '<span class="btn-sold">Vendido</span>' : `<a class="cta" href="${waLink(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 <span class="lg">Contactar por </span>WhatsApp</a>`}
     </div>
   </div>`;
 }
@@ -720,15 +732,15 @@ products.forEach(p => {
   p.cat = c ? c.id : 'otros';
 });
 // Categorías con más productos primero (estable: empate = orden original)
-const catCount = id => products.filter(p => p.cat === id).length;
+const catCount = id => products.filter(p => p.cat === id && !p.sold).length;
 CATS.sort((a, b) => catCount(b.id) - catCount(a.id));
 document.getElementById('grid').innerHTML = CATS.map(c => {
   const priceNum = p => +p.price.replace(/\D/g, '');
   const list = products.map((p, i) => [p, i]).filter(([p]) => p.cat === c.id)
-    .sort((a, b) => priceNum(a[0]) - priceNum(b[0])); // más barato primero
+    .sort((a, b) => (!!a[0].sold - !!b[0].sold) || (priceNum(a[0]) - priceNum(b[0]))); // disponibles primero, más barato primero
   if (!list.length) return '';
   return `<section class="cat" id="cat-${c.id}">
-    <h2 class="cat-title">${c.name} <small>${list.length} ${list.length === 1 ? 'producto' : 'productos'}</small></h2>
+    <h2 class="cat-title">${c.name} <small>${list.filter(([p]) => !p.sold).length} ${list.filter(([p]) => !p.sold).length === 1 ? 'producto' : 'productos'}</small></h2>
     <div class="grid">${list.map(([p, i]) => buildCard(p, i)).join('')}</div>
   </section>`;
 }).join('');
@@ -813,10 +825,10 @@ const SIMILAR = {
 function relatedTo(p, n = 4) {
   const num = x => +x.price.replace(/\D/g, '');
   const byPrice = list => list.sort((a, b) => Math.abs(num(a) - num(p)) - Math.abs(num(b) - num(p)));
-  const out = byPrice(products.filter(x => x !== p && x.cat === p.cat));
+  const out = byPrice(products.filter(x => x !== p && !x.sold && x.cat === p.cat));
   for (const c of (SIMILAR[p.cat] || [])) {
     if (out.length >= n) break;
-    out.push(...byPrice(products.filter(x => x.cat === c)));
+    out.push(...byPrice(products.filter(x => !x.sold && x.cat === c)));
   }
   return out.slice(0, n);
 }
@@ -833,7 +845,7 @@ function renderDetail(p) {
       <div><div class="mp">${x.price}</div><div class="mn">${x.name}</div></div>
     </div>`).join('');
   document.getElementById('detail').innerHTML = `
-    <div class="buybar"><span class="bp">${p.price}</span><a href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a></div>
+    <div class="buybar"><span class="bp">${p.price}</span>${p.sold ? '<span class="d-sold" style="flex:1">Vendido</span>' : `<a href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}</div>
     <div class="d-box">
       <div class="d-main">
         ${p.noPhoto ? '<div></div>' : `<div class="d-thumbs">${thumbs}</div>`}
@@ -846,10 +858,10 @@ function renderDetail(p) {
           <div class="d-cond">Usado · 1 unidad</div>
           <h1 class="d-title">${p.name}</h1>
           <span class="badge ${bc}">${p.badgeText}</span>
-          <div class="d-price">${p.price}</div>
+          <div class="d-price${p.sold?' sold':''}">${p.price}</div>
           <p class="d-short">${p.desc}</p>
           ${p.stock ? '<div class="d-note">📷 Fotos ilustrativas del modelo. Pedime fotos reales del producto por WhatsApp.</div>' : ''}
-          <a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+          ${p.sold ? '<span class="d-sold inline">Este producto ya fue vendido</span>' : `<a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}
           <ul class="d-perks">
             ${p.stock ? '<li>📷 Las fotos son ilustrativas del modelo</li>' : '<li>✅ Producto usado, tal como se ve en las fotos</li>'}
             <li>🤝 Trato directo con el vendedor</li>
@@ -882,7 +894,7 @@ function goHome() {
 }
 function route() {
   const m = location.hash.match(/^#\/(.+)$/);
-  const p = m && products.find(x => x.slug === decodeURIComponent(m[1]));
+  const p = m && products.find(x => x.slug === decodeURIComponent(m[1]) && !x.sold);
   closeLb();
   if (p) {
     renderDetail(p);
