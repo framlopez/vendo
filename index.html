@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vendo — Equipos y gadgets usados</title>
+  <title>Nos mudamos — Vendemos todo</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #ebebeb; color: #111; }
@@ -14,6 +14,9 @@
       padding: 22px 20px 18px;
       text-align: center;
     }
+    .mudanza { display:inline-block; background:#fff3cd; color:#8a6100; font-size:0.72rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; padding:4px 12px; border-radius:99px; margin-bottom:8px; }
+    .retiro { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin:12px auto 0; max-width:760px; font-size:0.8rem; color:#444; background:#f4f8ff; border:1px solid #dbe7ff; border-radius:8px; padding:9px 14px; }
+    .retiro b { color:#111; }
     header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; }
     header p { margin-top: 5px; color: #777; font-size: 0.85rem; }
 
@@ -163,25 +166,157 @@
       color: rgba(255,255,255,0.55); font-size: 0.78rem; z-index: 2;
     }
 
+
+    /* ── Detail (MercadoLibre style) ── */
+    #detail { display: none; max-width: 1000px; margin: 0 auto; padding: 12px; }
+    body.view-detail #detail { display: block; }
+    body.view-detail #list, body.view-detail header { display: none; }
+    .topbar { background:#fff; border-bottom:1px solid #e0e0e0; padding:12px 16px; position:sticky; top:0; z-index:50; }
+    .topbar-in { max-width:1000px; margin:0 auto; display:flex; align-items:center; gap:10px; }
+    .back { white-space:nowrap; flex-shrink:0; background:none; border:none; font-size:0.9rem; color:#3483fa; cursor:pointer; font-weight:600; padding:4px 0; }
+    .back:hover { text-decoration: underline; }
+    .topbar-title { font-size:0.85rem; color:#777; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #topbar { display:none; }
+    body.view-detail #topbar { display:block; }
+
+    .d-box { background:#fff; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); padding:20px; }
+    .d-main { display:grid; grid-template-columns: 72px 1fr 340px; gap:20px; align-items:start; }
+    .d-thumbs { display:flex; flex-direction:column; gap:8px; max-height:560px; overflow-y:auto; }
+    .d-thumb { width:64px; height:64px; border:2px solid #e5e5e5; border-radius:6px; overflow:hidden; cursor:pointer; padding:0; background:#f7f7f7; flex-shrink:0; }
+    .d-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .d-thumb.active, .d-thumb:hover { border-color:#3483fa; }
+    .d-view { position:relative; aspect-ratio:1/1; background:#f7f7f7; border-radius:6px; overflow:hidden; cursor:pointer; }
+    .d-view img { width:100%; height:100%; object-fit:contain; display:block; }
+    .d-arrow { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.95); border:none; border-radius:50%; width:38px; height:38px; font-size:1.2rem; cursor:pointer; box-shadow:0 1px 6px rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; }
+    .d-arrow.l { left:10px; } .d-arrow.r { right:10px; }
+    .d-count { position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.55); color:#fff; font-size:0.72rem; padding:3px 10px; border-radius:99px; }
+
+    .d-info { display:flex; flex-direction:column; gap:12px; }
+    .d-cond { font-size:0.8rem; color:#777; }
+    .d-title { font-size:1.35rem; font-weight:600; line-height:1.25; color:#111; }
+    .d-price { font-size:2.1rem; font-weight:300; color:#111; line-height:1.1; }
+    .d-info .badge { font-size:0.75rem; padding:3px 10px; }
+    .d-short { font-size:0.88rem; color:#444; line-height:1.5; }
+    .d-buy { display:block; background:#25D366; color:#fff; text-align:center; text-decoration:none; font-weight:600; font-size:1rem; padding:14px; border-radius:8px; }
+    .d-buy:hover { background:#1ebe5d; }
+    .d-perks { list-style:none; font-size:0.82rem; color:#555; display:flex; flex-direction:column; gap:7px; padding-top:12px; border-top:1px solid #eee; }
+
+    .d-section { margin-top:12px; }
+    .d-section h2 { font-size:1.2rem; font-weight:500; margin-bottom:12px; }
+    .d-section p { font-size:0.95rem; line-height:1.65; color:#444; }
+    .d-feat { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; }
+    .d-feat li { font-size:0.92rem; line-height:1.5; color:#444; padding-left:20px; position:relative; }
+    .d-feat li::before { content:'✓'; position:absolute; left:0; color:#1e7e34; font-weight:700; }
+    @media (max-width: 860px) { .d-feat { grid-template-columns:1fr; } }
+    .d-section p + p { margin-top:10px; }
+
+    .more-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .mini { cursor:pointer; border:1px solid #eee; border-radius:6px; overflow:hidden; background:#fff; }
+    .mini:hover { box-shadow:0 3px 10px rgba(0,0,0,0.12); }
+    .mini img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#f7f7f7; }
+    .mini div { padding:8px 10px 10px; }
+    .mini .mp { font-size:1rem; font-weight:600; }
+    .mini .mn { font-size:0.75rem; color:#555; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+    .gallery.contain { background:#fff; }
+    .gallery.contain img { object-fit:contain; }
+    .d-note { font-size:0.78rem; color:#8a6d00; background:#fff8e1; border-radius:6px; padding:8px 10px; line-height:1.4; }
+    .card .body { gap:7px; }
+    .card .name { font-size:0.85rem; }
+    .btn-detail { display:block; margin-top:auto; text-align:center; text-decoration:none; font-weight:600; font-size:0.82rem; padding:9px 12px; border-radius:6px; background:#e8f0fe; color:#1a56db; transition:background 0.15s; }
+    .btn-detail:hover { background:#d6e4fd; }
+    .btn-detail + .cta { margin-top:0; }
+    .card .body { gap:8px; }
+
+
+    /* ── Categorías ── */
+    .chips { position:sticky; top:0; z-index:40; background:#fff; border-bottom:1px solid #e0e0e0; display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none; }
+    .chips::-webkit-scrollbar { display:none; }
+    .chips-in { display:flex; gap:8px; margin:0 auto; }
+    .chip { white-space:nowrap; border:1px solid #d8d8d8; background:#fff; color:#333; border-radius:99px; padding:7px 14px; font-size:0.8rem; font-weight:600; cursor:pointer; }
+    .chip:hover { border-color:#3483fa; color:#3483fa; }
+    .chip.active { background:#3483fa; border-color:#3483fa; color:#fff; }
+    .cat { max-width:1000px; margin:0 auto; scroll-margin-top:56px; }
+    .cat-title { font-size:1.05rem; font-weight:700; padding:18px 14px 0; display:flex; align-items:baseline; gap:8px; }
+    .cat-title small { font-size:0.75rem; font-weight:400; color:#888; }
+    .cat .grid { padding-top:10px; }
+
+    @media (max-width: 860px) {
+      .d-main { grid-template-columns: 1fr; gap:12px; }
+      .d-thumbs { flex-direction:row; order:2; max-height:none; overflow-x:auto; overflow-y:hidden; }
+      .d-view { order:1; }
+      .d-info { order:3; }
+      .d-box { padding:14px; }
+      .d-title { font-size:1.15rem; }
+      .d-price { font-size:1.8rem; }
+      .more-grid { grid-template-columns:repeat(2,1fr); }
+    }
+
     @media (max-width: 768px) {
-      .grid { grid-template-columns: 1fr; gap: 10px; padding: 10px 12px; }
-      .price { font-size: 1.1rem; }
-      .name { font-size: 0.78rem; }
-      .body { padding: 10px 10px 12px; gap: 5px; }
-      .cta { font-size: 0.8rem; padding: 8px 10px; }
+      /* encabezado compacto */
+      header { padding: 14px 14px 12px; }
+      header h1 { font-size: 1.1rem; line-height: 1.25; }
+      header p { font-size: 0.78rem; margin-top: 3px; }
+      .mudanza { font-size: 0.66rem; padding: 3px 10px; margin-bottom: 6px; }
+      .retiro span { text-align: left; }
+      .retiro { text-align: left; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 0.74rem; padding: 8px 10px; margin-top: 10px; }
+      /* categorías */
+      .chips { padding: 8px 10px; }
+      .chip { padding: 6px 12px; font-size: 0.76rem; }
+      .cat { scroll-margin-top: 48px; }
+      .cat-title { font-size: 1rem; padding: 14px 12px 0; }
+      /* 2 columnas, tarjetas compactas */
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px 10px; }
+      .card { border-radius: 8px; }
+      .body { padding: 8px 8px 10px; gap: 5px; }
+      .price { font-size: 1.05rem; }
+      .name { font-size: 0.74rem; line-height: 1.3; }
+      .badge { font-size: 0.6rem; padding: 2px 6px; }
+      .btn-detail, .cta { font-size: 0.72rem; padding: 8px 4px; border-radius: 6px; }
+      .lg { display: none; }
       .g-nav { opacity: 1; }
-      .g-expand { opacity: 1; }
+      .g-nav button { width: 22px; height: 22px; font-size: 0.8rem; }
+      .g-nav.left { padding-left: 3px; } .g-nav.right { padding-right: 3px; }
+      .g-dots { bottom: 4px; } .g-dot { width: 4px; height: 4px; }
+      /* detalle */
+      #detail { padding: 8px 8px 84px; }
+      .topbar { padding: 10px 12px; }
+      .d-box { padding: 12px; }
+      .d-section h2 { font-size: 1.05rem; }
+      .d-section p { font-size: 0.9rem; }
+      .d-thumb { width: 56px; height: 56px; }
+      footer { padding-bottom: 28px; }
+    }
+    /* barra fija de WhatsApp en el detalle (solo celular) */
+    .buybar { display: none; }
+    @media (max-width: 860px) {
+      body.view-detail .buybar { display: flex; align-items: center; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid #e0e0e0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,0.08); }
+      .d-buy.inline { display: none; }
+      .buybar .bp { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+      .buybar a { flex: 1; text-align: center; background: #25D366; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 12px; border-radius: 8px; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Vendo equipos y gadgets</h1>
-  <p>Todo usado · Excelente estado</p>
+  <span class="mudanza">📦 Nos mudamos</span>
+  <h1>Vendemos todo antes de la mudanza</h1>
+  <p>Tecnología, jardín y hogar · Todo usado, en excelente estado</p>
+  <div class="retiro">
+    <span>📍 <b>Retiro en Escobar</b> antes del 15 de diciembre</span>
+    <span>📍 <b>Retiro en Villa del Parque</b> después del 15 de diciembre</span>
+    <span>🚚 Si no, envío a coordinar</span>
+  </div>
 </header>
 
-<div class="grid" id="grid"></div>
+<div id="topbar" class="topbar"><div class="topbar-in">
+  <button class="back" onclick="goHome()">‹ Volver</button>
+  <span class="topbar-title" id="topbar-title"></span>
+</div></div>
+
+<div id="list"><nav class="chips" id="chips"><div class="chips-in" id="chips-in"></div></nav><div id="grid"></div></div>
+<main id="detail"></main>
 
 <footer>
   <p style="margin-bottom:12px; color:#555; font-size:0.88rem;">¿Te interesa algo? Escribime directamente</p>
@@ -203,43 +338,17 @@
 
 <script>
 const WP = "5491165582894";
-function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+function enc(p) { return p.startsWith('data:') ? p : p.split('/').map(encodeURIComponent).join('/'); }
+const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f1f1f1"/><g fill="none" stroke="#bbb" stroke-width="10" stroke-linejoin="round"><rect x="130" y="145" width="140" height="110" rx="14"/><circle cx="200" cy="200" r="30"/></g><text x="200" y="305" font-family="-apple-system,Segoe UI,sans-serif" font-size="22" fill="#999" text-anchor="middle">Foto próximamente</text></svg>');
 
 const products = [
-  {
-    name: "iMac 24\" Retina 4.5K — Chip M4",
-    price: "$2.500.000",
-    badge: "great", badgeText: "Como nuevo",
-    desc: "iMac de 24\" con pantalla Retina 4.5K, chip M4, 16 GB RAM, 256 GB SSD. Color Plata.",
-    condition: "Usado con cuidado y se nota. Pantalla, teclado, mouse y cables en perfecto estado, sin una marca. No tiene caja pero viene con todo lo original.",
-    images: [
-      "imac/1.jpeg",
-      "imac/WhatsApp Image 2026-06-29 at 13.07.13.jpeg",
-      "imac/WhatsApp Image 2026-06-29 at 13.07.14.jpeg",
-      "imac/WhatsApp Image 2026-06-29 at 13.07.142.jpeg",
-      "imac/imac-screenshot-1.png",
-      "imac/imac-screenshot-2.png",
-    ]
-  },
-  {
-    name: "Nintendo Switch 2",
-    price: "$650.000",
-    badge: "great", badgeText: "Como nuevo",
-    desc: "Consola híbrida de nueva generación. Portátil, sobremesa y TV. Joy-Con magnéticos.",
-    condition: "Literalmente casi no se usó. Como mucho un mes de juego desde que la compré. Está como el primer día, con todos sus accesorios.",
-    images: [
-      "nintendo/1.jpeg",
-      "nintendo/WhatsApp Image 2026-06-29 at 13.32.14.jpeg",
-      "nintendo/WhatsApp Image 2026-06-29 at 13.32.14 (1).jpeg",
-      "nintendo/WhatsApp Image 2026-06-29 at 13.32.14 (2).jpeg",
-      "nintendo/WhatsApp Image 2026-06-29 at 13.32.14 (3).jpeg",
-    ]
-  },
   {
     name: "DJI Mic — Micrófonos Omnidireccionales",
     price: "$200.000",
     badge: "great", badgeText: "Como nuevo",
     desc: "Kit de 2 transmisores + 1 receptor inalámbrico. Audio profesional para video y streaming.",
+    about: "Sistema de micrófonos inalámbricos para grabar audio de calidad profesional con tu cámara, celular o notebook, sin cables de por medio. Ideal para videos, entrevistas, reels, clases y streaming.",
+    features: ["Kit completo: 2 transmisores + 1 receptor + estuche de carga", "Alcance de hasta 250 m sin obstáculos (según DJI)", "Autonomía de aprox. 5,5 horas por transmisor y hasta unas 15 horas con el estuche (según DJI)", "Reducción de ruido", "Transmisores livianos con clip y base magnética", "Compatible con cámaras (salida de 3,5 mm), celulares y notebooks mediante adaptadores"],
     condition: "Prácticamente sin estrenar. Salió pocas veces de la caja y funciona de maravilla. Viene completo con la caja de carga y todos los accesorios originales.",
     images: [
       "dji/1.jpeg",
@@ -256,6 +365,8 @@ const products = [
     price: "$100.000",
     badge: "great", badgeText: "Como nuevo",
     desc: "Compatible con iPad Pro y Air. Carga magnética, cambio de modo con doble toque.",
+    about: "El lápiz de Apple para tomar notas, dibujar, diseñar o firmar documentos con precisión. Se pega al costado del iPad, se carga y se empareja solo, sin cables ni baterías aparte.",
+    features: ["Se carga y se empareja de forma magnética al costado del iPad", "Doble toque para cambiar de herramienta (por ejemplo, de lápiz a goma)", "Sensibilidad a la presión y a la inclinación", "Muy baja latencia: el trazo acompaña a la mano", "Compatible con iPad Pro de 11\" (1.ª a 4.ª gen.), iPad Pro de 12,9\" (3.ª a 6.ª gen.), iPad Air (4.ª gen. en adelante) e iPad mini (6.ª gen.)"],
     condition: "Apenas se usó. Sin marcas, responde perfecto al tacto.",
     images: [
       "pencil/D_NQ_NP_2X_941451-MLA74177098351_012024-F.webp",
@@ -266,6 +377,8 @@ const products = [
     price: "$80.000",
     badge: "great", badgeText: "Como nuevo",
     desc: "Funda inteligente con teclado integrado para iPad Pro 11\". Smart Connector, sin Bluetooth.",
+    about: "Funda inteligente con teclado integrado para el iPad Pro de 11\". Convierte el iPad en una especie de notebook para escribir cómodo, y lo protege cuando lo llevás con vos.",
+    features: ["Teclado integrado de tamaño completo", "Se conecta por el Smart Connector: sin Bluetooth, sin cables y sin necesidad de cargarlo", "Cubre la pantalla y el dorso del iPad cuando no lo usás", "Para iPad Pro de 11\""],
     condition: "Prácticamente sin uso. Está impecable.",
     images: [
       "funda/1.jpeg",
@@ -273,21 +386,12 @@ const products = [
     ]
   },
   {
-    name: "Trípode Eucos — Celular y GoPro",
-    price: "$60.000",
-    badge: "great", badgeText: "Como nuevo",
-    desc: "Trípode flexible y extensible. Compatible con celulares y GoPro. Color blanco.",
-    condition: "Muy bien cuidado, prácticamente sin uso. En perfecto estado.",
-    images: [
-      "tripode/1.webp",
-      "tripode/D_NQ_NP_975443-CBT106928956107_022026-O.webp",
-    ]
-  },
-  {
     name: "Cafetera Philips 5500 LatteGo",
-    price: "$1.700.000",
+    price: "$700.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Superautomática con sistema LatteGo. Muele, prepara y limpia sola. Un toque para café con leche.",
+    about: "Cafetera superautomática que muele el grano, prepara la bebida y se limpia casi sola. Con un toque tenés espresso, café largo o café con leche espumada, sin tubos de leche difíciles de limpiar.",
+    features: ["Sistema de leche LatteGo: solo dos piezas, sin tubos, se enjuaga en segundos", "Molinillo 100 % cerámico con 12 niveles de molienda", "Filtro AquaClean para tomar agua filtrada y espaciar el descalcificado", "Pantalla con selección de bebidas en un toque", "Bomba de 15 bar de presión", "Viene con sus accesorios originales"],
     condition: "De uso diario durante un tiempo, pero siempre bien mantenida. Funciona como el primer día. Incluye todos los accesorios originales.",
     images: [
       "cafetera/1.jpeg",
@@ -301,10 +405,12 @@ const products = [
   },
   {
     name: "MacBook Pro 13\" — Chip M1",
-    price: "$1.500.000",
+    price: "$900.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Chip Apple M1, 512 GB SSD. Pantalla Retina, batería y rendimiento excelentes.",
-    condition: "Fue mi compañera de trabajo varios años, así que tiene el desgaste esperable en la tapa. Por dentro —pantalla, teclado y batería— todo impecable y funciona genial.",
+    about: "La MacBook Pro de 13\" con chip Apple M1 combina un rendimiento muy alto con una batería de larguísima duración. Es ideal para trabajar, estudiar, editar fotos y video o programar, y se mantiene rápida y silenciosa incluso con tareas pesadas.",
+    features: ["Chip Apple M1 con CPU de 8 núcleos", "512 GB de almacenamiento SSD", "Pantalla Retina de 13,3\" (2560 × 1600) con True Tone y gama de colores amplia P3", "Touch Bar y Touch ID para desbloquear y pagar con la huella", "Hasta 20 horas de batería (reproducción de video, según Apple)", "2 puertos Thunderbolt / USB 4", "Cámara FaceTime HD y micrófonos de calidad de estudio", "Teclado retroiluminado Magic Keyboard"],
+    condition: "Fue mi compañera de trabajo varios años, así que tiene el desgaste esperable en la tapa. Pantalla y batería impecables y funciona genial. Un detalle: tiene dos teclas sueltas, las flechas (el resto del teclado está bien).",
     images: [
       "macbook/1.jpeg",
       "macbook/WhatsApp Image 2026-06-29 at 13.28.22.jpeg",
@@ -317,9 +423,11 @@ const products = [
   },
   {
     name: "iRobot Roomba J7+",
-    price: "$1.000.000",
+    price: "$500.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Aspiradora robot con base de vaciado automático, detección de obstáculos y Wi-Fi.",
+    about: "Robot aspirador con inteligencia para esquivar lo que se cruza en su camino. Con la base Clean Base se vacía solo, así que te olvidás de la aspiradora durante semanas.",
+    features: ["PrecisionVision Navigation: reconoce y evita obstáculos como cables, medias y desechos de mascotas", "Base de vaciado automático Clean Base (las bolsas guardan hasta unos 60 días de suciedad, según iRobot)", "Mapeo del hogar y control por habitaciones desde la app iRobot Home", "Conexión Wi-Fi y compatible con asistentes de voz", "Cepillos de goma multisuperficie, buenos para pisos duros y alfombras", "Incluye la base de carga y vaciado"],
     condition: "Poco uso real. Funciona perfecto, con su base de carga incluida.",
     images: [
       "roomba/1.jpeg",
@@ -333,6 +441,8 @@ const products = [
     price: "$400.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Robot trapeador con Wi-Fi y mapeo inteligente. Ideal en combo con el Roomba.",
+    about: "Robot trapeador que lava y repasa el piso solo. Se combina con el Roomba: primero aspira, después trapea, para dejar la casa limpia sin esfuerzo.",
+    features: ["Precision Jet Spray: rocía agua justo delante del robot para aflojar la suciedad pegada", "Funciona con paños húmedos (para fregar) y secos (para barrer polvo y pelos): detecta el paño y elige el modo solo", "Navegación con mapeo inteligente Imprint, con zonas de exclusión y limpieza por habitación", "Conexión Wi-Fi y control desde la app iRobot Home", "Se puede coordinar con un Roomba compatible: aspira y después trapea"],
     condition: "Misma historia que el Roomba: poco uso y en perfecto estado de funcionamiento.",
     images: [
       "braava/1.jpeg",
@@ -344,9 +454,11 @@ const products = [
   },
   {
     name: "iPhone 14 Pro Max",
-    price: "$400.000",
+    price: "$200.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Chip A16, cámara 48 MP, Dynamic Island, pantalla ProMotion 6.7\".",
+    about: "El iPhone más completo de su generación: pantalla grande y fluida, cámara principal de 48 MP y el chip A16 Bionic, con la Dynamic Island que cambia la forma de interactuar con las notificaciones.",
+    features: ["Chip A16 Bionic", "Pantalla Super Retina XDR OLED de 6,7\" con ProMotion (hasta 120 Hz) y Always-On", "Dynamic Island", "Cámara principal de 48 MP + ultra gran angular de 12 MP + teleobjetivo de 12 MP (zoom óptico 3x)", "Cámara frontal de 12 MP con enfoque automático", "Face ID", "Modo Acción, Detección de choques y SOS de emergencia vía satélite", "Conexión 5G"],
     condition: "Funciona de diez: llamadas, cámara y pantalla en perfecto estado. El único detalle es que el vidrio trasero está quebrado, tal como se ve en las fotos.",
     images: [
       "iphone/1.jpeg",
@@ -358,23 +470,12 @@ const products = [
     ]
   },
   {
-    name: "Apple Watch SE 3 — 40mm",
-    price: "$200.000",
-    badge: "good", badgeText: "Buen estado",
-    desc: "40mm. Actividad, frecuencia cardíaca, detección de caídas. Correa incluida.",
-    condition: "Poco uso, siempre con protector de pantalla. Buen estado general.",
-    images: [
-      "watch/1.jpeg",
-      "watch/WhatsApp Image 2026-06-29 at 12.56.18.jpeg",
-      "watch/WhatsApp Image 2026-06-29 at 12.56.18 (1).jpeg",
-      "watch/WhatsApp Image 2026-06-29 at 12.56.18 (2).jpeg",
-    ]
-  },
-  {
     name: "Magic Keyboard — Gris Espacial (ES)",
     price: "$100.000",
     badge: "good", badgeText: "Buen estado",
     desc: "Bluetooth, QWERTY Español, Gris Espacial. Ultra delgado, batería recargable.",
+    about: "Teclado inalámbrico de Apple, delgado y muy cómodo para escribir. Se empareja fácil con Mac, iPad y iPhone, y la batería recargable dura mucho tiempo con una sola carga.",
+    features: ["Conexión Bluetooth", "Distribución en español (QWERTY)", "Color gris espacial", "Diseño ultradelgado de perfil bajo, con mecanismo de tijera para un tecleo preciso y silencioso", "Batería recargable integrada"],
     condition: "Con uso pero bien tratado. Las teclas están limpias y sin desgaste visible. Funciona al 100%.",
     images: [
       "teclado/1.jpeg",
@@ -384,7 +485,186 @@ const products = [
       "teclado/WhatsApp Image 2026-06-29 at 13.38.36 (3).jpeg",
     ]
   },
+  {
+    name: "Cortacésped Inalámbrico Einhell GE-CM 36/37 Li — 2 baterías 4,0Ah + 1 cargador",
+    price: "$500.000",
+    badge: "great", badgeText: "Excelente estado",
+    desc: "Cortacésped inalámbrico Einhell GE-CM 36/37 Li. Incluye 2 baterías de 4,0 Ah y 1 cargador.",
+    about: "Cortacésped a batería de la línea Power X-Change de Einhell: sin cable, sin nafta y bastante silencioso. Con dos baterías de 18 V trabaja a 36 V, y las mismas baterías sirven para el resto de las herramientas de la línea (como la bordeadora y la hidrolavadora).",
+    features: ["Ancho de corte de 37 cm", "Bolsa recolectora de 45 L", "Recomendado para jardines de hasta unos 400 m²", "Altura de corte regulable desde una sola palanca central (6 posiciones, de 25 a 75 mm)", "Mango guía ajustable en altura", "Incluye 2 baterías de 4,0 Ah y 1 cargador", "Sistema Power X-Change: las baterías se comparten con otras herramientas Einhell de 18 V"],
+    condition: "10 meses de uso, en excelentísimo estado. Se usó una vez cada 15 días.",
+    images: [
+      "cortacesped/1.webp",
+      "cortacesped/2.webp",
+      "cortacesped/3.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Bordeadora Inalámbrica Einhell GE-CT 18/28 Li (solo herramienta)",
+    price: "$100.000",
+    badge: "great", badgeText: "Excelente estado",
+    desc: "Bordeadora inalámbrica Einhell GE-CT 18/28 Li. Se vende solo la herramienta, sin batería ni cargador.",
+    about: "Bordeadora a batería para prolijar bordes, canteros y rincones del jardín. Liviana, sin cables ni nafta, ideal para completar el trabajo del cortacésped.",
+    features: ["Ancho de corte de 28 cm", "Hilo de nailon de 1,6 mm con avance automático", "Cabezal inclinable y mango telescópico para adaptar la altura y llegar a los bordes", "Protector metálico para cuidar flores y plantas", "Sistema Power X-Change de 18 V (comparte baterías con otras herramientas Einhell)", "Se vende solo la herramienta: no incluye batería ni cargador"],
+    condition: "10 meses de uso, en excelentísimo estado. Se usó una vez cada 20 días.",
+    images: [
+      "bordeadora/1.jpg",
+      "bordeadora/2.jpg",
+      "bordeadora/3.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Tijera Recortasetos Extensible Gardena Telecut",
+    price: "$50.000",
+    badge: "great", badgeText: "Poco uso",
+    desc: "Tijera recortasetos extensible Gardena Telecut. Acero, mango antideslizante, color celeste.",
+    about: "Tijera manual para recortar setos y arbustos, con mango telescópico para llegar más lejos sin subirte a una escalera. Corta limpio y es cómoda de usar.",
+    features: ["Mango telescópico: alcance extensible de aprox. 70 a 90 cm", "Hojas de acero para un corte limpio", "Mango antideslizante, color celeste", "Línea Gardena: marca alemana de herramientas de jardín"],
+    condition: "Pocos usos.",
+    images: [
+      "tijera/1.webp",
+      "tijera/2.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Pala Cuadrada Gardena Ergoline — Acero",
+    price: "$100.000",
+    badge: "great", badgeText: "Poco uso",
+    desc: "Pala cuadrada Gardena Ergoline de acero. Color gris. Ideal para jardinería.",
+    about: "Pala de jardín de la línea ErgoLine de Gardena, pensada para cavar y trasplantar con menos esfuerzo. Su diseño ergonómico cuida la espalda y las manos en trabajos largos.",
+    features: ["Hoja cuadrada de acero, buena para remover y trasplantar tierra", "Mango en D ancho que se agarra cómodo con ambas manos", "Reposapiés ancho con perfil especial para apoyar el pie y hundir la pala sin esfuerzo", "Línea ErgoLine de Gardena", "Color gris"],
+    condition: "Pocos usos.",
+    images: [
+      "pala/1.webp",
+      "pala/2.webp",
+      "pala/3.jpg",
+    ],
+    stock: true
+  },
+  {
+    name: "Extractor de Maleza (Saca Yuyo) Gardena 0351826",
+    price: "$75.000",
+    badge: "great", badgeText: "Poco uso",
+    desc: "Extractor de malezas (saca yuyos) para jardín, Gardena ref. 0351826.",
+    about: "Herramienta manual para sacar yuyos y malezas de raíz, de pie y sin agacharte. Sin químicos: es la forma más cuidadosa de dejar el jardín o el patio prolijo.",
+    features: ["Se usa de pie, sin inclinarse: más cómodo para la espalda", "Cuchillas angostas que penetran en la tierra y sacan la raíz completa", "Mecanismo expulsor para descartar la maleza sin tocarla", "Funcionamiento 100 % mecánico, sin químicos", "Largo aproximado de 1 metro"],
+    condition: "Pocos usos.",
+    images: [
+      "extractor/1.webp",
+      "extractor/2.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Bicicleta Mountain Bike Vairo XR 3.5 R29 — Freno a disco",
+    price: "$300.000",
+    badge: "great", badgeText: "Poco uso",
+    desc: "Mountain bike Vairo XR 3.5, rodado 29, con frenos a disco.",
+    about: "Mountain bike rodado 29, con frenos a disco y cambios para recorrer calle, caminos de tierra y senderos. Una bici cómoda y versátil para pasear, hacer ejercicio o ir a trabajar.",
+    features: ["Rodado 29", "Frenos a disco", "Cuadro de aluminio", "21 velocidades con componentes Shimano", "Modelo Vairo XR 3.5"],
+    condition: "Un año y medio de antigüedad, pero se usó poco y nada.",
+    images: [
+      "bici/1.webp",
+      "bici/2.jpg",
+      "bici/3.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Juego Colchón y Sommier Multiflex Caribe Classic Doble Pillow Top — 2 ½ Plazas (140x190)",
+    price: "$250.000",
+    badge: "great", badgeText: "Poco uso",
+    desc: "Juego de colchón y sommier Multiflex Caribe Classic doble pillow top. Espuma de alta densidad (30 kg/m³). Color blanco, 2 ½ plazas, medida 140x190.",
+    about: "Juego de colchón y sommier de espuma de alta densidad, con doble pillow top para sumar una capa extra de confort. Una medida cómoda para dormir de a dos o con espacio de sobra.",
+    features: ["Medida 140 x 190 cm (2 ½ plazas)", "Espuma de alta densidad de 30 kg/m³", "Doble pillow top: capa superior acolchada para más confort", "Incluye colchón y sommier", "Color blanco"],
+    condition: "Solo 10 usos.",
+    images: [
+      "colchon/1.webp",
+      "colchon/2.webp",
+      "colchon/3.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Juego 6 Sillas Harmony Jardín + Mesa Rattan 150x90 Alejo — Estructura Negra",
+    price: "$290.000",
+    badge: "great", badgeText: "Poco uso",
+    desc: "Juego de jardín con mesa símil rattan de 150x90 cm Alejo y 6 sillas Harmony. Estructura negra.",
+    about: "Juego de comedor de exterior con mesa símil rattan y 6 sillas, ideal para el patio, la galería o el jardín. Cómodo para reunir a toda la familia y fácil de mantener.",
+    features: ["Mesa símil rattan de 150 x 90 cm (marca Alejo)", "6 sillas Harmony", "Estructura color negro", "Pensado para exterior: patio, galería o jardín"],
+    condition: "Se usó solo 1 mes.",
+    images: [
+      "juego-jardin/1.webp",
+      "juego-jardin/2.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Lavarropas Whirlpool 10 kg — 1400 rpm",
+    price: "$300.000",
+    badge: "good", badgeText: "4 años de uso",
+    desc: "Lavarropas Whirlpool con capacidad de 10 kg y centrifugado de 1400 rpm.",
+    about: "Lavarropas Whirlpool de gran capacidad, ideal para familias numerosas o para lavar prendas voluminosas en una sola tanda, con un centrifugado potente que deja la ropa más seca.",
+    features: ["Capacidad de 10 kg", "Centrifugado de hasta 1400 rpm: la ropa sale más seca y se seca más rápido", "Gran capacidad para acolchados, frazadas y ropa de cama", "Marca Whirlpool"],
+    condition: "4 años de uso.",
+    images: [
+      "lavarropas/1.jpg",
+      "lavarropas/2.jpg",
+    ],
+    stock: true
+  },
+  {
+    name: "Hidrolavadora Inalámbrica Einhell — 1 batería 2,5Ah (sin cargador)",
+    price: "$200.000",
+    badge: "great", badgeText: "Casi sin uso",
+    desc: "Hidrolavadora inalámbrica Einhell, color rojo. Incluye 1 batería de 2,5 Ah. No incluye cargador.",
+    about: "Hidrolavadora portátil a batería para lavar auto, moto, bicicleta, patio, muebles de jardín y todo lo que pida un buen chorro de agua. Sin cables y sin enchufe, se lleva a cualquier parte.",
+    features: ["Presión máxima de hasta 24 bar y caudal de hasta 240 l/h (modelo Hypresso 18/24)", "Sistema Power X-Change de 18 V", "Puede tomar agua de un balde, tanque o pileta con su manguera de aspiración de 5 m con filtro", "Lanza con extensiones y boquilla regulable", "Botella para aplicar espuma o detergente", "Incluye 1 batería de 2,5 Ah. No incluye cargador"],
+    condition: "Casi nada de uso.",
+    images: [
+      "hidrolavadora/1.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "Dispenser de Agua Frío y Calor 20 Lts Tamika DIS-001 — Negro",
+    price: "$100.000",
+    badge: "great", badgeText: "Casi nuevo",
+    desc: "Dispenser de agua frío y calor para bidón de 20 litros, color negro. Tamika DIS-001.",
+    about: "Dispenser de agua con salida de agua fría y caliente, para tener siempre a mano agua lista para tomar, cebar mate, preparar un té o una sopa instantánea, sin esperar a que hierva la pava.",
+    features: ["Agua fría y caliente, con canillas separadas e identificadas (caliente / fría)","Para bidón de 20 litros","Modelo Tamika DIS-001","Formato de pie, color negro","Panel superior con botones de control"],
+    condition: "Casi nuevo.",
+    images: [
+      "dispenser/1.jpg",
+    ],
+    stock: true
+  },
+  {
+    name: "Horno Eléctrico Airfryer KitchenAid 22L RKCO224RBM — Negro",
+    price: "$300.000",
+    badge: "great", badgeText: "5 meses de uso",
+    desc: "Horno eléctrico con función Airfryer KitchenAid de 22 litros, color negro. Incluye todos los accesorios.",
+    about: "Horno eléctrico de mesada de KitchenAid con doble convección y función Airfryer. Hornea, gratina, tuesta y fríe con aire caliente en un solo equipo, con resultados parejos y crocantes, y sin tener que prender el horno de la cocina.",
+    features: ["Capacidad de 22 litros", "Doble convección: el aire caliente circula para cocinar parejo", "Función Airfryer: crocante con poco o nada de aceite", "Pantalla digital con perilla de control", "Incluye todos los accesorios: bandeja, rejilla para la freidora y cerámica (piedra) para pizza", "Color negro, modelo KitchenAid RKCO224RBM"],
+    condition: "5 meses de uso. Incluye todos los accesorios: bandeja, rejilla para la freidora y cerámica para pizza.",
+    images: [
+      "horno/1.png",
+      "horno/2.webp",
+      "horno/3.webp",
+    ],
+    stock: true
+  },
 ];
+
+function slug(n) {
+  return n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+products.forEach(p => { p.slug = slug(p.name); p.noPhoto = !p.images.length; if (p.noPhoto) p.images = [PH]; });
+const waLink = p => `https://wa.me/${WP}?text=` + encodeURIComponent(`Hola! Me interesa "${p.name}" que publicaste. ¿Sigue disponible?`);
 
 function buildCard(p, idx) {
   const single = p.images.length === 1;
@@ -398,27 +678,60 @@ function buildCard(p, idx) {
     <div class="g-nav left"><button onclick="cNav(this,-1,event)">‹</button></div>
     <div class="g-nav right"><button onclick="cNav(this,1,event)">›</button></div>
     <div class="g-dots">${dots}</div>`;
-  const msg = encodeURIComponent(`Hola! Me interesa "${p.name}" que publicaste. ¿Sigue disponible?`);
   const bc = p.badge === 'great' ? 'badge-great' : 'badge-good';
   return `
-  <div class="card">
-    <div class="gallery${single?' single':''}" data-idx="${idx}" data-cur="0" onclick="galleryClick(this)">
+  <div class="card" onclick="openProduct('${p.slug}')">
+    <div class="gallery${single?' single':''}${p.stock?' contain':''}" data-idx="${idx}" data-cur="0">
       ${imgs}${nav}
-      <button class="g-expand" onclick="galleryClick(this.parentElement,event)">⤢</button>
-      <span class="g-hint">Tocá para ampliar</span>
     </div>
     <div class="body">
       <div class="price">${p.price}</div>
       <div class="name">${p.name}</div>
       <span class="badge ${bc}">${p.badgeText}</span>
-      <div class="desc">${p.desc}</div>
-      <div class="condition"><strong>Estado:</strong> ${p.condition}</div>
-      <a class="cta" href="https://wa.me/${WP}?text=${msg}" target="_blank" onclick="event.stopPropagation()">💬 Contactar por WhatsApp</a>
+      <a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>
+      <a class="cta" href="${waLink(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 <span class="lg">Contactar por </span>WhatsApp</a>
     </div>
   </div>`;
 }
 
-document.getElementById('grid').innerHTML = products.map(buildCard).join('');
+const CATS = [
+  { id: 'tecnologia',   name: 'Tecnología',        items: ['MacBook', 'iPhone', 'Apple Pencil', 'Funda con Teclado', 'Magic Keyboard', 'DJI'] },
+  { id: 'jardin',       name: 'Jardín',            items: ['Cortacésped', 'Bordeadora', 'Tijera Recortasetos', 'Pala Cuadrada', 'Extractor de Maleza', 'Juego 6 Sillas', 'Hidrolavadora'] },
+  { id: 'deportes',     name: 'Deportes y bicis',  items: ['Bicicleta'] },
+  { id: 'hogar',        name: 'Hogar',             items: ['Cafetera', 'Roomba', 'Braava', 'Colchón', 'Lavarropas', 'Dispenser', 'Horno Eléctrico'] },
+];
+products.forEach(p => {
+  const c = CATS.find(c => c.items.some(k => p.name.includes(k)));
+  p.cat = c ? c.id : 'otros';
+});
+// Categorías con más productos primero (estable: empate = orden original)
+const catCount = id => products.filter(p => p.cat === id).length;
+CATS.sort((a, b) => catCount(b.id) - catCount(a.id));
+document.getElementById('grid').innerHTML = CATS.map(c => {
+  const priceNum = p => +p.price.replace(/\D/g, '');
+  const list = products.map((p, i) => [p, i]).filter(([p]) => p.cat === c.id)
+    .sort((a, b) => priceNum(a[0]) - priceNum(b[0])); // más barato primero
+  if (!list.length) return '';
+  return `<section class="cat" id="cat-${c.id}">
+    <h2 class="cat-title">${c.name} <small>${list.length} ${list.length === 1 ? 'producto' : 'productos'}</small></h2>
+    <div class="grid">${list.map(([p, i]) => buildCard(p, i)).join('')}</div>
+  </section>`;
+}).join('');
+document.getElementById('chips-in').innerHTML = CATS
+  .filter(c => products.some(p => p.cat === c.id))
+  .map(c => `<button class="chip" data-cat="${c.id}" onclick="goCat('${c.id}')">${c.name}</button>`).join('');
+function goCat(id) {
+  document.getElementById('cat-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+const catObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id.replace('cat-', '');
+      document.querySelectorAll('.chip').forEach(ch => { const on = ch.dataset.cat === id; ch.classList.toggle('active', on); if (on) { const bar = document.getElementById('chips'); bar.scrollTo({ left: ch.offsetLeft - 16, behavior: 'smooth' }); } });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('.cat').forEach(el => catObs.observe(el));
 
 function setSlide(g, n) {
   const imgs = g.querySelectorAll('img');
@@ -433,10 +746,6 @@ function cNav(btn, dir, e) {
   e.stopPropagation();
   const g = btn.closest('.gallery');
   setSlide(g, +g.dataset.cur + dir);
-}
-function galleryClick(g, e) {
-  if (e) e.stopPropagation();
-  openLb(+g.dataset.idx, +g.dataset.cur);
 }
 
 // Lightbox
@@ -474,7 +783,119 @@ let ltx = 0;
 document.getElementById('lb').addEventListener('touchstart', e => { ltx = e.touches[0].clientX; }, {passive:true});
 document.getElementById('lb').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - ltx; if (Math.abs(dx) > 40) lbNav(dx < 0 ? 1 : -1); }, {passive:true});
 
+
+// ── Detail view ──
+let dP = null, dI = 0, listScroll = 0;
+
+// Relacionados: primero de la misma categoría (precio más parecido), después de la categoría más afín
+const SIMILAR = {
+  jardin:     ['hogar', 'deportes', 'tecnologia', 'foto-video'],
+  tecnologia: ['foto-video', 'hogar', 'jardin', 'deportes'],
+  hogar:      ['jardin', 'tecnologia', 'foto-video', 'deportes'],
+  'foto-video': ['tecnologia', 'hogar', 'jardin', 'deportes'],
+  deportes:   ['jardin', 'hogar', 'tecnologia', 'foto-video'],
+};
+function relatedTo(p, n = 4) {
+  const num = x => +x.price.replace(/\D/g, '');
+  const byPrice = list => list.sort((a, b) => Math.abs(num(a) - num(p)) - Math.abs(num(b) - num(p)));
+  const out = byPrice(products.filter(x => x !== p && x.cat === p.cat));
+  for (const c of (SIMILAR[p.cat] || [])) {
+    if (out.length >= n) break;
+    out.push(...byPrice(products.filter(x => x.cat === c)));
+  }
+  return out.slice(0, n);
+}
+function renderDetail(p) {
+  dP = p; dI = 0;
+  const bc = p.badge === 'great' ? 'badge-great' : 'badge-good';
+  const multi = p.images.length > 1;
+  const thumbs = p.noPhoto ? '' : p.images.map((src, i) =>
+    `<button class="d-thumb${i===0?' active':''}" onmouseenter="dSet(${i})" onclick="dSet(${i})"><img src="${enc(src)}" alt="" loading="lazy"></button>`
+  ).join('');
+  const others = relatedTo(p).map(x => `
+    <div class="mini" onclick="openProduct('${x.slug}')">
+      <img src="${enc(x.images[0])}" alt="${x.name}" loading="lazy">
+      <div><div class="mp">${x.price}</div><div class="mn">${x.name}</div></div>
+    </div>`).join('');
+  document.getElementById('detail').innerHTML = `
+    <div class="buybar"><span class="bp">${p.price}</span><a href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a></div>
+    <div class="d-box">
+      <div class="d-main">
+        ${p.noPhoto ? '<div></div>' : `<div class="d-thumbs">${thumbs}</div>`}
+        <div class="d-view"${multi ? ' onclick="dSet(dI + 1)"' : ' style="cursor:default"'}>
+          <img id="d-img" src="${enc(p.images[0])}" alt="${p.name}">
+          ${multi ? `<button class="d-arrow l" onclick="dNav(-1,event)">‹</button><button class="d-arrow r" onclick="dNav(1,event)">›</button>` : ''}
+          ${p.noPhoto ? '' : `<span class="d-count" id="d-count">1 / ${p.images.length}</span>`}
+        </div>
+        <div class="d-info">
+          <div class="d-cond">Usado · 1 unidad</div>
+          <h1 class="d-title">${p.name}</h1>
+          <span class="badge ${bc}">${p.badgeText}</span>
+          <div class="d-price">${p.price}</div>
+          <p class="d-short">${p.desc}</p>
+          ${p.stock ? '<div class="d-note">📷 Fotos ilustrativas del modelo. Pedime fotos reales del producto por WhatsApp.</div>' : ''}
+          <a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>
+          <ul class="d-perks">
+            ${p.stock ? '<li>📷 Las fotos son ilustrativas del modelo</li>' : '<li>✅ Producto usado, tal como se ve en las fotos</li>'}
+            <li>🤝 Trato directo con el vendedor</li>
+            <li>📍 Retiro en Escobar antes del 15 de diciembre, o en Villa del Parque después del 15 de diciembre</li>
+            <li>🚚 Si no, envío a coordinar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    ${p.features ? `<div class="d-box d-section"><h2>Características</h2><ul class="d-feat">${p.features.map(f => `<li>${f}</li>`).join('')}</ul></div>` : ''}
+    <div class="d-box d-section"><h2>Descripción</h2><p>${p.about || p.desc}</p></div>
+    <div class="d-box d-section"><h2>Estado del producto</h2><p>${p.condition}</p></div>
+    <div class="d-box d-section"><h2>Productos relacionados</h2><div class="more-grid">${others}</div></div>
+  `;
+  document.getElementById('topbar-title').textContent = p.name;
+  document.title = p.name + ' — Vendo';
+}
+function dSet(n) {
+  const t = dP.images.length;
+  dI = (n + t) % t;
+  document.getElementById('d-img').src = enc(dP.images[dI]);
+  document.getElementById('d-count').textContent = `${dI+1} / ${t}`;
+  document.querySelectorAll('.d-thumb').forEach((el, i) => el.classList.toggle('active', i === dI));
+}
+function dNav(dir, e) { e.stopPropagation(); dSet(dI + dir); }
+
+function openProduct(s) { listScroll = window.scrollY; location.hash = '#/' + s; }
+function goHome() {
+  if (history.length > 1 && location.hash) history.back(); else location.hash = '';
+}
+function route() {
+  const m = location.hash.match(/^#\/(.+)$/);
+  const p = m && products.find(x => x.slug === decodeURIComponent(m[1]));
+  closeLb();
+  if (p) {
+    renderDetail(p);
+    document.body.classList.add('view-detail');
+    window.scrollTo(0, 0);
+  } else {
+    document.body.classList.remove('view-detail');
+    document.title = 'Nos mudamos — Vendemos todo';
+    window.scrollTo(0, listScroll);
+  }
+}
+window.addEventListener('hashchange', route);
+route();
+
+// Touch – detail gallery
+let dtx = 0;
+document.getElementById('detail').addEventListener('touchstart', e => { dtx = e.touches[0].clientX; }, {passive:true});
+document.getElementById('detail').addEventListener('touchend', e => {
+  if (!e.target.closest('.d-view')) return;
+  const dx = e.changedTouches[0].clientX - dtx;
+  if (Math.abs(dx) > 40) dSet(dI + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
 document.addEventListener('keydown', e => {
+  if (document.body.classList.contains('view-detail') && !document.getElementById('lb').classList.contains('open')) {
+    if (e.key === 'ArrowRight') dSet(dI + 1);
+    if (e.key === 'ArrowLeft') dSet(dI - 1);
+  }
   if (!document.getElementById('lb').classList.contains('open')) return;
   if (e.key === 'Escape') closeLb();
   if (e.key === 'ArrowRight') lbNav(1);
