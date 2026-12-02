@@ -221,8 +221,9 @@
     .card.sold { pointer-events: none; cursor: default; user-select: none; }
     .card.sold:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .card.sold .g-nav, .card.sold .g-dots { display: none; }
-    .card.sold .gallery img { filter: grayscale(1); opacity: 0.55; }
-    .card.sold .gallery img.active { opacity: 0.55; }
+    .card.sold .gallery img { filter: grayscale(1); }
+    .card.sold .gallery img:not(.active) { opacity: 0; }
+    .card.sold .gallery img.active { opacity: 0.5; }
     .card.sold .price { color:#888; text-decoration:line-through; }
     .sold-tag { position:absolute; top:10px; left:0; background:#d93025; color:#fff; font-weight:700; font-size:0.78rem; letter-spacing:0.5px; padding:5px 14px 5px 10px; border-radius:0 99px 99px 0; z-index:3; pointer-events:none; }
     .btn-sold { display:block; text-align:center; font-weight:600; font-size:0.82rem; padding:9px 12px; border-radius:6px; background:#eee; color:#888; cursor:not-allowed; }
