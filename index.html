@@ -10,13 +10,39 @@
 
     header {
       background: #fff;
-      border-bottom: 1px solid #e0e0e0;
-      padding: 22px 20px 18px;
+      padding: 22px 12px 14px;
       text-align: center;
     }
-    .mudanza { display:inline-block; background:#fff3cd; color:#8a6100; font-size:0.72rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; padding:4px 12px; border-radius:99px; margin-bottom:8px; }
-    .retiro { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin:12px auto 0; max-width:760px; font-size:0.8rem; color:#444; background:#f4f8ff; border:1px solid #dbe7ff; border-radius:8px; padding:9px 14px; }
-    .retiro b { color:#111; }
+    .mudanza { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; padding:4px 12px; border-radius:99px; margin-bottom:8px; }
+    /* ── Encabezado ── */
+    .mudanza { background:#e8f0fe; color:#1a56db; }
+    .info { max-width: 976px; margin: 0 auto; padding: 2px 0 0; }
+    .progress, .retiro { margin:12px 0 0; background:#f5f5f5; border-radius:6px; text-align:left; }
+    /* Progreso */
+    .progress { padding:14px 16px 14px; }
+    .pg-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+    .pg-title { font-size:0.95rem; font-weight:600; color:#333; }
+    .pg-count { font-size:0.8rem; color:#666; white-space:nowrap; }
+    .pg-track { position:relative; height:8px; background:#e8e8e8; border-radius:99px; overflow:hidden; margin:10px 0 8px; }
+    .pg-fill { height:100%; width:0; border-radius:99px; background:#00a650; transition:width 1.2s ease; }
+    .pg-pct { display:none; }
+    .pg-msg { font-size:0.85rem; color:#666; line-height:1.4; }
+    .pg-msg b { color:#00a650; font-weight:600; }
+    @media (prefers-reduced-motion: reduce) { .pg-fill { transition:none; } }
+    /* Medios de entrega */
+    .retiro { padding:6px 16px 4px; }
+    .retiro-title { display:flex; align-items:center; flex-wrap:wrap; gap:2px 10px; font-size:0.95rem; font-weight:600; color:#333; padding:10px 0 6px; cursor:pointer; list-style:none; }
+    .retiro-title::-webkit-details-marker { display:none; }
+    .r-hint { display:none; flex-basis:100%; order:3; font-size:0.78rem; font-weight:400; color:#777; }
+    .r-chev { margin-left:auto; color:#888; transition:transform .2s; }
+    .retiro[open] .r-chev { transform:rotate(180deg); }
+    .story-more { display:none; }
+    .r-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #eee; }
+    .r-ic { font-size:1.15rem; width:26px; text-align:center; flex-shrink:0; }
+    .r-tx { display:flex; flex-direction:column; gap:1px; }
+    .r-tx b { font-size:0.9rem; font-weight:600; color:#333; }
+    .r-tx small { font-size:0.8rem; color:#666; }
+    .r-row:nth-of-type(3) .r-tx b { color:#00a650; }
     header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; }
     header p { margin-top: 5px; color: #777; font-size: 0.85rem; }
 
@@ -131,11 +157,12 @@
     .cta:hover { background: #1ebe5d; }
 
     footer {
-      text-align: center; padding: 28px 16px 36px;
-      font-size: 0.78rem; color: #aaa;
-      border-top: 1px solid #ddd; margin-top: 4px;
-      background: #fff;
+      text-align: center; padding: 24px 16px 40px; margin-top: 16px;
+      background: #fff; border-top: 1px solid #e0e0e0;
     }
+    .f-title { font-size: 1.05rem; font-weight: 600; color: #333; }
+    .f-sub { font-size: 0.85rem; color: #666; margin: 4px 0 14px; }
+    .f-cta { max-width: 340px; margin: 0 auto; }
 
     /* ── Lightbox ── */
     .lb {
@@ -208,6 +235,9 @@
     .d-feat li { font-size:0.92rem; line-height:1.5; color:#444; padding-left:20px; position:relative; }
     .d-feat li::before { content:'✓'; position:absolute; left:0; color:#1e7e34; font-weight:700; }
     @media (max-width: 860px) { .d-feat { grid-template-columns:1fr; } }
+    .d-ours { grid-template-columns:1fr; }
+    .d-feat li.warn::before { content:'!'; color:#b45309; }
+    .d-feat li.warn { color:#92400e; font-weight:600; }
     .d-section p + p { margin-top:10px; }
 
     .more-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
@@ -241,15 +271,15 @@
 
 
     /* ── Categorías ── */
-    .chips { position:sticky; top:0; z-index:40; background:#fff; border-bottom:1px solid #e0e0e0; display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none; }
+    .chips { position:sticky; top:0; z-index:40; background:#fff; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0; overflow-x:auto; padding:0 12px; scrollbar-width:none; }
     .chips::-webkit-scrollbar { display:none; }
-    .chips-in { display:flex; gap:8px; margin:0 auto; }
-    .chip { white-space:nowrap; border:1px solid #d8d8d8; background:#fff; color:#333; border-radius:99px; padding:7px 14px; font-size:0.8rem; font-weight:600; cursor:pointer; }
-    .chip:hover { border-color:#3483fa; color:#3483fa; }
-    .chip.active { background:#3483fa; border-color:#3483fa; color:#fff; }
+    .chips-in { display:flex; justify-content:center; gap:6px; margin:0 auto; width:max-content; min-width:100%; }
+    .chip { white-space:nowrap; background:none; border:none; box-shadow:none; border-radius:0; border-bottom:3px solid transparent; color:#666; padding:13px 16px 10px; font-size:0.9rem; font-weight:600; cursor:pointer; }
+    .chip:hover { color:#3483fa; }
+    .chip.active { color:#3483fa; border-bottom-color:#3483fa; }
     .cat { max-width:1000px; margin:0 auto; scroll-margin-top:56px; }
-    .cat-title { font-size:1.05rem; font-weight:700; padding:18px 14px 0; display:flex; align-items:baseline; gap:8px; }
-    .cat-title small { font-size:0.75rem; font-weight:400; color:#888; }
+    .cat-title { font-size:1.2rem; font-weight:600; color:#333; padding:22px 12px 0; display:flex; align-items:baseline; gap:8px; }
+    .cat-title small { margin-left:auto; font-size:0.8rem; font-weight:400; color:#888; }
     .cat .grid { padding-top:10px; }
 
     @media (max-width: 860px) {
@@ -265,17 +295,35 @@
 
     @media (max-width: 768px) {
       /* encabezado compacto */
-      header { padding: 14px 14px 12px; }
-      header h1 { font-size: 1.1rem; line-height: 1.25; }
+      header h1 { line-height: 1.25; }
       header p { font-size: 0.78rem; margin-top: 3px; }
       .mudanza { font-size: 0.66rem; padding: 3px 10px; margin-bottom: 6px; }
-      .retiro span { text-align: left; }
-      .retiro { text-align: left; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 0.74rem; padding: 8px 10px; margin-top: 10px; }
       /* categorías */
-      .chips { padding: 8px 10px; }
-      .chip { padding: 6px 12px; font-size: 0.76rem; }
+      .info { padding: 0; }
+      .progress, .retiro { margin-top: 8px; border-radius: 6px; }
+      .r-row { padding: 8px 0; gap: 10px; }
+      .r-tx b { font-size: 0.84rem; }
+      .r-tx small { font-size: 0.74rem; }
+      /* hero compacto: los productos tienen que verse enseguida */
+      header { padding: 10px 10px 8px; }
+      .mudanza { margin-bottom: 4px; padding: 2px 9px; }
+      header h1 { font-size: 1.05rem; }
+          .info { margin-top: 2px; }
+      .progress { padding: 9px 12px 10px; margin-top: 6px; }
+      .pg-title { font-size: 0.8rem; }
+      .pg-count { font-size: 0.72rem; }
+      .pg-top { gap: 2px 8px; }
+      .pg-track { height: 7px; margin: 6px 0 0; }
+      .pg-msg { display: none; }
+      .retiro { margin-top: 6px; padding: 0 12px; }
+      .retiro-title { padding: 9px 0; font-size: 0.82rem; }
+      .retiro:not([open]) .r-hint { display: block; }
+      .retiro[open] .retiro-title { padding-bottom: 6px; }
+      .chips { padding: 0 4px; }
+      .chips-in { justify-content: flex-start; gap: 0; }
+      .chip { padding: 12px 12px 9px; font-size: 0.84rem; }
       .cat { scroll-margin-top: 48px; }
-      .cat-title { font-size: 1rem; padding: 14px 12px 0; }
+      .cat-title { font-size: 1.05rem; padding: 16px 10px 0; }
       /* 2 columnas, tarjetas compactas */
       .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px 10px; }
       .card { border-radius: 8px; }
@@ -306,18 +354,52 @@
       .buybar .bp { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
       .buybar a { flex: 1; text-align: center; background: #25D366; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 12px; border-radius: 8px; }
     }
+
+    /* ── Hero v3: liviano, sin cajas ── */
+    .hero-story { max-width: 680px; margin: 8px auto 0; font-size: 0.82rem; line-height: 1.5; color: #666; }
+    .info { max-width: 976px; margin: 12px auto 0; padding: 0; }
+    .progress { background: none; border-radius: 0; box-shadow: none; padding: 0; margin: 0; text-align: left; }
+    .progress .pg-msg { display: none; }
+    .progress .pg-title { font-size: 0.85rem; }
+    .progress .pg-count { font-size: 0.78rem; }
+    .progress .pg-track { height: 8px; margin: 7px 0 0; }
+    .retiro-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; font-size: 0.74rem; color: #666; }
+    .retiro-line b { color: #333; font-weight: 600; }
+    i { font-style: normal; }
+    @media (max-width: 768px) {
+      header { padding: 18px 16px 14px; }
+      .mudanza { margin-bottom: 6px; padding: 3px 10px; font-size: 0.66rem; }
+      header h1 { font-size: 1.15rem; line-height: 1.3; }
+      .hero-story { font-size: 0.78rem; line-height: 1.55; margin-top: 8px; padding: 0 2px; }
+      .hide-m, .pg-d { display: none; }
+      .info { margin: 16px -6px 0; }
+      /* progreso: título arriba, barra + % abajo en un solo renglón */
+      .progress { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title title" "track count"; align-items: center; gap: 8px 12px; }
+      .progress .pg-top { display: contents; }
+      .progress .pg-title { grid-area: title; font-size: 0.8rem; }
+      .progress .pg-count { grid-area: count; font-size: 0.74rem; white-space: nowrap; }
+      .progress .pg-track { grid-area: track; margin: 0; height: 8px; }
+      /* retiro: una fila que se desliza de costado */
+      .retiro-line { flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 8px; margin: 14px -10px 0; padding: 12px 10px 2px; border-top: 1px solid #eee; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+      .retiro-line::-webkit-scrollbar { display: none; }
+      .retiro-line span { flex: 0 0 auto; white-space: nowrap; background: #f5f5f5; border-radius: 99px; padding: 6px 11px; font-size: 0.72rem; scroll-snap-align: start; }
+    }
   </style>
 </head>
 <body>
 
 <header>
   <span class="mudanza">📦 Nos mudamos</span>
-  <h1>Vendemos todo antes de la mudanza</h1>
-  <p>Tecnología, jardín y hogar · Todo usado, en excelente estado</p>
-  <div class="retiro">
-    <span>📍 <b>Retiro en Escobar</b> antes del 15 de diciembre</span>
-    <span>📍 <b>Retiro en Villa del Parque</b> después del 15 de diciembre</span>
-    <span>🚚 Si no, envío a coordinar</span>
+  <h1>¡Hola! Somos Nati y Fran 👋</h1>
+  <p class="hero-story" id="hero-story">Nos mudamos y estamos vendiendo todo para poder hacerlo. Está todo usado pero muy cuidado (sin cajas), a precios de mudanza y con trato directo con nosotros. <span class="hide-m">Cuidamos cada cosa como si fuera nuestra (porque lo era 😄) y queremos que llegue a alguien que la disfrute tanto como nosotros. </span>¡Gracias por darnos una mano! 💛</p>
+
+  <div class="info">
+    <div class="progress" id="progress" aria-live="polite"></div>
+    <div class="retiro-line">
+      <span>📍 <b><i class="hide-m">Retiro en </i>Escobar</b> hasta el 15/12</span>
+      <span>📍 <i class="hide-m">En </i><b>Villa del Parque</b> después</span>
+      <span>🚚 Si no, a coordinar</span>
+    </div>
   </div>
 </header>
 
@@ -330,11 +412,9 @@
 <main id="detail"></main>
 
 <footer>
-  <p style="margin-bottom:12px; color:#555; font-size:0.88rem;">¿Te interesa algo? Escribime directamente</p>
-  <a href="https://wa.me/5491165582894" target="_blank"
-     style="display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:0.92rem;padding:11px 26px;border-radius:99px;">
-    💬 Contactate por WhatsApp
-  </a>
+  <p class="f-title">¿Te interesa algo? 🏡</p>
+  <p class="f-sub">Escribinos y lo coordinamos. ¡Cada compra nos acerca a la mudanza!</p>
+  <a class="cta f-cta" id="f-cta" href="https://wa.me/5491165582894" target="_blank" rel="noopener">💬 Contactar por WhatsApp</a>
 </footer>
 
 <!-- Lightbox -->
@@ -359,8 +439,8 @@ const products = [
     badge: "great", badgeText: "Como nuevo",
     desc: "Kit de 2 transmisores + 1 receptor inalámbrico. Audio profesional para video y streaming.",
     about: "Sistema de micrófonos inalámbricos para grabar audio de calidad profesional con tu cámara, celular o notebook, sin cables de por medio. Ideal para videos, entrevistas, reels, clases y streaming.",
-    features: ["Medidas (según DJI): transmisor 47,3 × 30,4 × 20 mm (30 g) · receptor 47,4 × 32,2 × 17,4 mm (25 g) · estuche de carga 103 × 62 × 41,5 mm (162 g)","Kit completo: 2 transmisores + 1 receptor + estuche de carga", "Alcance de hasta 250 m sin obstáculos (según DJI)", "Autonomía de aprox. 5,5 horas por transmisor y hasta unas 15 horas con el estuche (según DJI)", "Reducción de ruido", "Transmisores livianos con clip y base magnética", "Compatible con cámaras (salida de 3,5 mm), celulares y notebooks mediante adaptadores"],
-    condition: "Prácticamente sin estrenar. Salió pocas veces de la caja y funciona de maravilla. Viene completo con la caja de carga y todos los accesorios originales.",
+    features: ["Medidas (según DJI): transmisor 47,3 × 30,4 × 20 mm (30 g) · receptor 47,4 × 32,2 × 17,4 mm (25 g) · estuche de carga 103 × 62 × 41,5 mm (162 g)", "Alcance de hasta 250 m sin obstáculos (según DJI)", "Autonomía de aprox. 5,5 horas por transmisor y hasta unas 15 horas con el estuche (según DJI)", "Reducción de ruido", "Transmisores livianos con clip y base magnética", "Compatible con cámaras (salida de 3,5 mm), celulares y notebooks mediante adaptadores"],
+    ours: ["Prácticamente sin estrenar: salió pocas veces de la caja", "Funciona de maravilla", "Viene completo: 2 transmisores, 1 receptor, estuche de carga y todos los accesorios originales"],
     images: [
       "dji/1.jpeg",
       "dji/WhatsApp Image 2026-06-29 at 12.56.18.jpeg",
@@ -378,8 +458,8 @@ const products = [
     badge: "great", badgeText: "Como nuevo",
     desc: "Compatible con iPad Pro y Air. Carga magnética, cambio de modo con doble toque.",
     about: "El lápiz de Apple para tomar notas, dibujar, diseñar o firmar documentos con precisión. Se pega al costado del iPad, se carga y se empareja solo, sin cables ni baterías aparte.",
-    features: ["Medidas: 166 mm de largo × 8,9 mm de diámetro · Peso: 20,7 g","Se carga y se empareja de forma magnética al costado del iPad", "Doble toque para cambiar de herramienta (por ejemplo, de lápiz a goma)", "Sensibilidad a la presión y a la inclinación", "Muy baja latencia: el trazo acompaña a la mano", "Compatible con iPad Pro de 11\" (1.ª a 4.ª gen.), iPad Pro de 12,9\" (3.ª a 6.ª gen.), iPad Air (4.ª gen. en adelante) e iPad mini (6.ª gen.)"],
-    condition: "Apenas se usó. Sin marcas, responde perfecto al tacto.",
+    features: ["Medidas: 166 mm de largo × 8,9 mm de diámetro · Peso: 20,7 g", "Se carga y se empareja de forma magnética al costado del iPad", "Doble toque para cambiar de herramienta (por ejemplo, de lápiz a goma)", "Sensibilidad a la presión y a la inclinación", "Muy baja latencia: el trazo acompaña a la mano", "Compatible con iPad Pro de 11\" (1.ª a 4.ª gen.), iPad Pro de 12,9\" (3.ª a 6.ª gen.), iPad Air (4.ª gen. en adelante) e iPad mini (6.ª gen.)"],
+    ours: ["Casi no lo usamos", "Sin marcas, y responde perfecto al tacto"],
     images: [
       "pencil/D_NQ_NP_2X_941451-MLA74177098351_012024-F.webp",
     ]
@@ -391,7 +471,7 @@ const products = [
     desc: "Funda inteligente con teclado integrado para iPad Pro 11\". Smart Connector, sin Bluetooth.",
     about: "Funda inteligente con teclado integrado para el iPad Pro de 11\". Convierte el iPad en una especie de notebook para escribir cómodo, y lo protege cuando lo llevás con vos.",
     features: ["Teclado integrado de tamaño completo", "Se conecta por el Smart Connector: sin Bluetooth, sin cables y sin necesidad de cargarlo", "Cubre la pantalla y el dorso del iPad cuando no lo usás", "Para iPad Pro de 11\""],
-    condition: "Prácticamente sin uso. Está impecable.",
+    ours: ["Prácticamente sin uso", "Está impecable"],
     images: [
       "funda/1.jpeg",
       "funda/WhatsApp Image 2026-06-29 at 12.56.18.jpeg",
@@ -403,8 +483,8 @@ const products = [
     badge: "good", badgeText: "Buen estado",
     desc: "Superautomática con sistema LatteGo. Muele, prepara y limpia sola. Un toque para café con leche.",
     about: "Cafetera superautomática que muele el grano, prepara la bebida y se limpia casi sola. Con un toque tenés espresso, café largo o café con leche espumada, sin tubos de leche difíciles de limpiar.",
-    features: ["Medidas aprox. (serie 5500, según Philips): 24,6 cm de ancho × 37,2 cm de alto × 43,3 cm de profundidad · Peso: unos 8 kg","Sistema de leche LatteGo: solo dos piezas, sin tubos, se enjuaga en segundos", "Molinillo 100 % cerámico con 12 niveles de molienda", "Filtro AquaClean para tomar agua filtrada y espaciar el descalcificado", "Pantalla con selección de bebidas en un toque", "Bomba de 15 bar de presión", "Viene con sus accesorios originales"],
-    condition: "De uso diario durante un tiempo, pero siempre bien mantenida. Funciona como el primer día. Incluye todos los accesorios originales.",
+    features: ["Medidas aprox. (serie 5500, según Philips): 24,6 cm de ancho × 37,2 cm de alto × 43,3 cm de profundidad · Peso: unos 8 kg", "Sistema de leche LatteGo: solo dos piezas, sin tubos, se enjuaga en segundos", "Molinillo 100 % cerámico con 12 niveles de molienda", "Filtro AquaClean para tomar agua filtrada y espaciar el descalcificado", "Pantalla con selección de bebidas en un toque", "Bomba de 15 bar de presión"],
+    ours: ["La usamos a diario durante un tiempo, pero siempre bien mantenida", "Funciona como el primer día", "Incluye todos los accesorios originales"],
     images: [
       "cafetera/1.jpeg",
       "cafetera/WhatsApp Image 2026-06-29 at 13.22.42.jpeg",
@@ -422,8 +502,8 @@ const products = [
     badge: "good", badgeText: "Buen estado",
     desc: "Chip Apple M1, 512 GB SSD. Pantalla Retina, batería y rendimiento excelentes.",
     about: "La MacBook Pro de 13\" con chip Apple M1 combina un rendimiento muy alto con una batería de larguísima duración. Es ideal para trabajar, estudiar, editar fotos y video o programar, y se mantiene rápida y silenciosa incluso con tareas pesadas.",
-    features: ["Medidas: 30,41 cm de ancho × 21,24 cm de profundidad × 1,56 cm de alto · Peso: 1,4 kg","Chip Apple M1 con CPU de 8 núcleos", "512 GB de almacenamiento SSD", "Pantalla Retina de 13,3\" (2560 × 1600) con True Tone y gama de colores amplia P3", "Touch Bar y Touch ID para desbloquear y pagar con la huella", "Hasta 20 horas de batería (reproducción de video, según Apple)", "2 puertos Thunderbolt / USB 4", "Cámara FaceTime HD y micrófonos de calidad de estudio", "Teclado retroiluminado Magic Keyboard"],
-    condition: "Fue mi compañera de trabajo varios años, así que tiene el desgaste esperable en la tapa. Pantalla y batería impecables y funciona genial. Un detalle: tiene dos teclas sueltas, las flechas (el resto del teclado está bien).",
+    features: ["Medidas: 30,41 cm de ancho × 21,24 cm de profundidad × 1,56 cm de alto · Peso: 1,4 kg", "Chip Apple M1 con CPU de 8 núcleos", "Pantalla Retina de 13,3\" (2560 × 1600) con True Tone y gama de colores amplia P3", "Touch Bar y Touch ID para desbloquear y pagar con la huella", "Hasta 20 horas de batería (reproducción de video, según Apple)", "2 puertos Thunderbolt / USB 4", "Cámara FaceTime HD y micrófonos de calidad de estudio", "Teclado retroiluminado Magic Keyboard"],
+    ours: ["Fue nuestra compañera de trabajo durante varios años", "Nuestra configuración: 512 GB de SSD", "Pantalla y batería impecables, y funciona genial", "!Tiene el desgaste normal de varios años de uso en la tapa", "!Tiene dos teclas sueltas: las flechas (el resto del teclado está bien)"],
     images: [
       "macbook/1.jpeg",
       "macbook/WhatsApp Image 2026-06-29 at 13.28.22.jpeg",
@@ -440,8 +520,8 @@ const products = [
     badge: "good", badgeText: "Buen estado",
     desc: "Aspiradora robot con base de vaciado automático, detección de obstáculos y Wi-Fi.",
     about: "Robot aspirador con inteligencia para esquivar lo que se cruza en su camino. Con la base Clean Base se vacía solo, así que te olvidás de la aspiradora durante semanas.",
-    features: ["Medidas del robot: 33,8 cm de diámetro × 8,6 cm de alto · Peso: 3,4 kg","PrecisionVision Navigation: reconoce y evita obstáculos como cables, medias y desechos de mascotas", "Base de vaciado automático Clean Base (las bolsas guardan hasta unos 60 días de suciedad, según iRobot)", "Mapeo del hogar y control por habitaciones desde la app iRobot Home", "Conexión Wi-Fi y compatible con asistentes de voz", "Cepillos de goma multisuperficie, buenos para pisos duros y alfombras", "Incluye la base de carga y vaciado"],
-    condition: "Poco uso real. Funciona perfecto, con su base de carga incluida.",
+    features: ["Medidas del robot: 33,8 cm de diámetro × 8,6 cm de alto · Peso: 3,4 kg", "PrecisionVision Navigation: reconoce y evita obstáculos como cables, medias y desechos de mascotas", "Base de vaciado automático Clean Base (las bolsas guardan hasta unos 60 días de suciedad, según iRobot)", "Mapeo del hogar y control por habitaciones desde la app iRobot Home", "Conexión Wi-Fi y compatible con asistentes de voz", "Cepillos de goma multisuperficie, buenos para pisos duros y alfombras"],
+    ours: ["Lo usamos poco", "Funciona perfecto", "Incluye su base de carga"],
     images: [
       "roomba/1.jpeg",
       "roomba/WhatsApp Image 2026-06-29 at 13.22.43.jpeg",
@@ -455,8 +535,8 @@ const products = [
     badge: "good", badgeText: "Buen estado",
     desc: "Robot trapeador con Wi-Fi y mapeo inteligente. Ideal en combo con el Roomba.",
     about: "Robot trapeador que lava y repasa el piso solo. Se combina con el Roomba: primero aspira, después trapea, para dejar la casa limpia sin esfuerzo.",
-    features: ["Medidas: 26,9 × 26,9 cm y 8,9 cm de alto · Peso: 2,2 kg","Precision Jet Spray: rocía agua justo delante del robot para aflojar la suciedad pegada", "Funciona con paños húmedos (para fregar) y secos (para barrer polvo y pelos): detecta el paño y elige el modo solo", "Navegación con mapeo inteligente Imprint, con zonas de exclusión y limpieza por habitación", "Conexión Wi-Fi y control desde la app iRobot Home", "Se puede coordinar con un Roomba compatible: aspira y después trapea"],
-    condition: "Misma historia que el Roomba: poco uso y en perfecto estado de funcionamiento.",
+    features: ["Medidas: 26,9 × 26,9 cm y 8,9 cm de alto · Peso: 2,2 kg", "Precision Jet Spray: rocía agua justo delante del robot para aflojar la suciedad pegada", "Funciona con paños húmedos (para fregar) y secos (para barrer polvo y pelos): detecta el paño y elige el modo solo", "Navegación con mapeo inteligente Imprint, con zonas de exclusión y limpieza por habitación", "Conexión Wi-Fi y control desde la app iRobot Home", "Se puede coordinar con un Roomba compatible: aspira y después trapea"],
+    ours: ["Lo usamos poco", "Funciona perfecto"],
     images: [
       "braava/1.jpeg",
       "braava/WhatsApp Image 2026-06-29 at 13.22.43.jpeg",
@@ -471,8 +551,8 @@ const products = [
     badge: "good", badgeText: "Buen estado",
     desc: "Chip A16, cámara 48 MP, Dynamic Island, pantalla ProMotion 6.7\".",
     about: "El iPhone más completo de su generación: pantalla grande y fluida, cámara principal de 48 MP y el chip A16 Bionic, con la Dynamic Island que cambia la forma de interactuar con las notificaciones.",
-    features: ["Medidas: 160,7 × 77,6 × 7,85 mm · Peso: 240 g","Chip A16 Bionic", "Pantalla Super Retina XDR OLED de 6,7\" con ProMotion (hasta 120 Hz) y Always-On", "Dynamic Island", "Cámara principal de 48 MP + ultra gran angular de 12 MP + teleobjetivo de 12 MP (zoom óptico 3x)", "Cámara frontal de 12 MP con enfoque automático", "Face ID", "Modo Acción, Detección de choques y SOS de emergencia vía satélite", "Conexión 5G"],
-    condition: "Funciona de diez: llamadas, cámara y pantalla en perfecto estado. El único detalle es que el vidrio trasero está quebrado, tal como se ve en las fotos.",
+    features: ["Medidas: 160,7 × 77,6 × 7,85 mm · Peso: 240 g", "Chip A16 Bionic", "Pantalla Super Retina XDR OLED de 6,7\" con ProMotion (hasta 120 Hz) y Always-On", "Dynamic Island", "Cámara principal de 48 MP + ultra gran angular de 12 MP + teleobjetivo de 12 MP (zoom óptico 3x)", "Cámara frontal de 12 MP con enfoque automático", "Face ID", "Modo Acción, Detección de choques y SOS de emergencia vía satélite", "Conexión 5G"],
+    ours: ["Funciona de diez: llamadas, cámara y pantalla en perfecto estado", "!El vidrio trasero está quebrado, tal como se ve en las fotos"],
     images: [
       "iphone/1.jpeg",
       "iphone/WhatsApp Image 2026-06-29 at 13.32.14.jpeg",
@@ -489,8 +569,8 @@ const products = [
     badge: "good", badgeText: "Buen estado",
     desc: "Bluetooth, QWERTY Español, Gris Espacial. Ultra delgado, batería recargable.",
     about: "Teclado inalámbrico de Apple, delgado y muy cómodo para escribir. Se empareja fácil con Mac, iPad y iPhone, y la batería recargable dura mucho tiempo con una sola carga.",
-    features: ["Conexión Bluetooth", "Distribución en español (QWERTY)", "Color gris espacial", "Diseño ultradelgado de perfil bajo, con mecanismo de tijera para un tecleo preciso y silencioso", "Batería recargable integrada"],
-    condition: "Con uso pero bien tratado. Las teclas están limpias y sin desgaste visible. Funciona al 100%.",
+    features: ["Conexión Bluetooth", "Diseño ultradelgado de perfil bajo, con mecanismo de tijera para un tecleo preciso y silencioso", "Batería recargable integrada"],
+    ours: ["Tiene uso, pero lo tratamos muy bien", "Las teclas están limpias y sin desgaste visible", "Funciona al 100 %", "Nuestra versión: gris espacial, distribución en español"],
     images: [
       "teclado/1.jpeg",
       "teclado/WhatsApp Image 2026-06-29 at 13.38.36.jpeg",
@@ -505,8 +585,8 @@ const products = [
     badge: "great", badgeText: "Excelente estado",
     desc: "Cortacésped inalámbrico Einhell GE-CM 36/37 Li. Incluye 2 baterías de 4,0 Ah y 1 cargador.",
     about: "Cortacésped a batería de la línea Power X-Change de Einhell: sin cable, sin nafta y bastante silencioso. Con dos baterías de 18 V trabaja a 36 V, y las mismas baterías sirven para el resto de las herramientas de la línea (como la bordeadora y la hidrolavadora).",
-    features: ["Medidas aprox.: 85 cm de largo × 47 cm de ancho × 37 cm de alto · Peso: unos 14 kg sin baterías","Ancho de corte de 37 cm", "Bolsa recolectora de 45 L", "Recomendado para jardines de hasta unos 400 m²", "Altura de corte regulable desde una sola palanca central (6 posiciones, de 25 a 75 mm)", "Mango guía ajustable en altura", "Incluye 2 baterías de 4,0 Ah y 1 cargador", "Sistema Power X-Change: las baterías se comparten con otras herramientas Einhell de 18 V"],
-    condition: "10 meses de uso, en excelentísimo estado. Se usó una vez cada 15 días.",
+    features: ["Medidas aprox.: 85 cm de largo × 47 cm de ancho × 37 cm de alto · Peso: unos 14 kg sin baterías", "Ancho de corte de 37 cm", "Bolsa recolectora de 45 L", "Recomendado para jardines de hasta unos 400 m²", "Altura de corte regulable desde una sola palanca central (6 posiciones, de 25 a 75 mm)", "Mango guía ajustable en altura", "Sistema Power X-Change: las baterías se comparten con otras herramientas Einhell de 18 V"],
+    ours: ["10 meses de uso: lo usamos una vez cada 15 días", "Está en excelentísimo estado", "Incluye 2 baterías de 4,0 Ah y 1 cargador"],
     images: [
       "cortacesped/1.webp",
       "cortacesped/2.webp",
@@ -520,8 +600,8 @@ const products = [
     badge: "great", badgeText: "Excelente estado",
     desc: "Bordeadora inalámbrica Einhell GE-CT 18/28 Li. Se vende solo la herramienta, sin batería ni cargador.",
     about: "Bordeadora a batería para prolijar bordes, canteros y rincones del jardín. Liviana, sin cables ni nafta, ideal para completar el trabajo del cortacésped.",
-    features: ["Peso: unos 2,2 kg (solo la herramienta, según Einhell)","Ancho de corte de 28 cm", "Hilo de nailon de 1,6 mm con avance automático", "Cabezal inclinable y mango telescópico para adaptar la altura y llegar a los bordes", "Protector metálico para cuidar flores y plantas", "Sistema Power X-Change de 18 V (comparte baterías con otras herramientas Einhell)", "Se vende solo la herramienta: no incluye batería ni cargador"],
-    condition: "10 meses de uso, en excelentísimo estado. Se usó una vez cada 20 días.",
+    features: ["Peso: unos 2,2 kg (solo la herramienta, según Einhell)", "Ancho de corte de 28 cm", "Hilo de nailon de 1,6 mm con avance automático", "Cabezal inclinable y mango telescópico para adaptar la altura y llegar a los bordes", "Protector metálico para cuidar flores y plantas", "Sistema Power X-Change de 18 V (comparte baterías con otras herramientas Einhell)"],
+    ours: ["10 meses de uso: la usamos una vez cada 20 días", "Está en excelentísimo estado", "!Se vende solo la herramienta: no incluye batería ni cargador"],
     images: [
       "bordeadora/1.jpg",
       "bordeadora/2.jpg",
@@ -536,7 +616,7 @@ const products = [
     desc: "Tijera recortasetos extensible Gardena Telecut. Acero, mango antideslizante, color celeste.",
     about: "Tijera manual para recortar setos y arbustos, con mango telescópico para llegar más lejos sin subirte a una escalera. Corta limpio y es cómoda de usar.",
     features: ["Mango telescópico: alcance extensible de aprox. 70 a 90 cm", "Hojas de acero para un corte limpio", "Mango antideslizante, color celeste", "Línea Gardena: marca alemana de herramientas de jardín"],
-    condition: "Pocos usos.",
+    ours: ["Pocos usos"],
     images: [
       "tijera/1.webp",
       "tijera/2.webp",
@@ -550,7 +630,7 @@ const products = [
     desc: "Pala cuadrada Gardena Ergoline de acero. Color gris. Ideal para jardinería.",
     about: "Pala de jardín de la línea ErgoLine de Gardena, pensada para cavar y trasplantar con menos esfuerzo. Su diseño ergonómico cuida la espalda y las manos en trabajos largos.",
     features: ["Hoja cuadrada de acero, buena para remover y trasplantar tierra", "Mango en D ancho que se agarra cómodo con ambas manos", "Reposapiés ancho con perfil especial para apoyar el pie y hundir la pala sin esfuerzo", "Línea ErgoLine de Gardena", "Color gris"],
-    condition: "Pocos usos.",
+    ours: ["Pocos usos"],
     images: [
       "pala/1.webp",
       "pala/2.webp",
@@ -565,7 +645,7 @@ const products = [
     desc: "Extractor de malezas (saca yuyos) para jardín, Gardena ref. 0351826.",
     about: "Herramienta manual para sacar yuyos y malezas de raíz, de pie y sin agacharte. Sin químicos: es la forma más cuidadosa de dejar el jardín o el patio prolijo.",
     features: ["Se usa de pie, sin inclinarse: más cómodo para la espalda", "Cuchillas angostas que penetran en la tierra y sacan la raíz completa", "Mecanismo expulsor para descartar la maleza sin tocarla", "Funcionamiento 100 % mecánico, sin químicos", "Largo aproximado de 1 metro"],
-    condition: "Pocos usos.",
+    ours: ["Pocos usos"],
     images: [
       "extractor/1.webp",
       "extractor/2.webp",
@@ -579,7 +659,7 @@ const products = [
     desc: "Mountain bike Vairo XR 3.5, rodado 29, con frenos a disco.",
     about: "Mountain bike rodado 29, con frenos a disco y cambios para recorrer calle, caminos de tierra y senderos. Una bici cómoda y versátil para pasear, hacer ejercicio o ir a trabajar.",
     features: ["Rodado 29", "Frenos a disco", "Cuadro de aluminio", "21 velocidades con componentes Shimano", "Modelo Vairo XR 3.5"],
-    condition: "Un año y medio de antigüedad, pero se usó poco y nada.",
+    ours: ["Tiene un año y medio, pero la usamos poco y nada"],
     images: [
       "bici/1.webp",
       "bici/2.jpg",
@@ -593,8 +673,8 @@ const products = [
     badge: "great", badgeText: "Poco uso",
     desc: "Juego de colchón y sommier Multiflex Caribe Classic doble pillow top. Espuma de alta densidad (30 kg/m³). Color blanco, 2 ½ plazas, medida 140x190.",
     about: "Juego de colchón y sommier de espuma de alta densidad, con doble pillow top para sumar una capa extra de confort. Una medida cómoda para dormir de a dos o con espacio de sobra.",
-    features: ["Medida 140 x 190 cm (2 ½ plazas)", "Espuma de alta densidad de 30 kg/m³", "Doble pillow top: capa superior acolchada para más confort", "Incluye colchón y sommier", "Color blanco"],
-    condition: "Solo 10 usos.",
+    features: ["Medida 140 x 190 cm (2 ½ plazas)", "Espuma de alta densidad de 30 kg/m³", "Doble pillow top: capa superior acolchada para más confort"],
+    ours: ["Lo usamos solo 10 veces", "Nuestra medida: 140 × 190 cm (2 ½ plazas), color blanco", "Se vende el juego completo: colchón y sommier"],
     images: [
       "colchon/1.webp",
       "colchon/2.webp",
@@ -608,8 +688,8 @@ const products = [
     badge: "great", badgeText: "Poco uso",
     desc: "Juego de jardín con mesa símil rattan de 150x90 cm Alejo y 6 sillas Harmony. Estructura negra.",
     about: "Juego de comedor de exterior con mesa símil rattan y 6 sillas, ideal para el patio, la galería o el jardín. Cómodo para reunir a toda la familia y fácil de mantener.",
-    features: ["Medidas: mesa de 150 × 90 cm y 75 cm de alto · cada silla: 45 cm de ancho × 44 cm de profundidad × 84 cm de alto","Mesa símil rattan de 150 x 90 cm (marca Alejo)", "6 sillas Harmony", "Estructura color negro", "Pensado para exterior: patio, galería o jardín"],
-    condition: "Se usó solo 1 mes.",
+    features: ["Medidas: mesa de 150 × 90 cm y 75 cm de alto · cada silla: 45 cm de ancho × 44 cm de profundidad × 84 cm de alto", "Mesa símil rattan de 150 x 90 cm (marca Alejo)", "6 sillas Harmony", "Pensado para exterior: patio, galería o jardín"],
+    ours: ["Lo usamos solo 1 mes", "Se vende el juego completo: mesa de 150 × 90 cm y 6 sillas", "Estructura color negro"],
     images: [
       "juego-jardin/1.webp",
       "juego-jardin/2.webp",
@@ -622,8 +702,8 @@ const products = [
     badge: "good", badgeText: "4 años de uso",
     desc: "Lavarropas Whirlpool de carga frontal con motor Inverter, capacidad de 10 kg y centrifugado de 1400 rpm.",
     about: "Lavarropas Whirlpool de gran capacidad, ideal para familias numerosas o para lavar prendas voluminosas en una sola tanda, con un centrifugado potente que deja la ropa más seca.",
-    features: ["Medidas: 59,5 cm de ancho × 85 cm de alto × 64 cm de profundidad","Carga frontal con motor Inverter","16 programas de lavado","Capacidad de 10 kg", "Centrifugado de hasta 1400 rpm: la ropa sale más seca y se seca más rápido", "Gran capacidad para acolchados, frazadas y ropa de cama", "Marca Whirlpool"],
-    condition: "4 años de uso.",
+    features: ["Medidas: 59,5 cm de ancho × 85 cm de alto × 64 cm de profundidad", "Carga frontal con motor Inverter", "16 programas de lavado", "Capacidad de 10 kg", "Centrifugado de hasta 1400 rpm: la ropa sale más seca y se seca más rápido", "Gran capacidad para acolchados, frazadas y ropa de cama", "Marca Whirlpool"],
+    ours: ["4 años de uso"],
     images: [
       "lavarropas/1.jpg",
       "lavarropas/2.jpg",
@@ -637,8 +717,8 @@ const products = [
     badge: "great", badgeText: "Casi sin uso",
     desc: "Hidrolavadora inalámbrica Einhell, color rojo. Incluye 1 batería de 2,5 Ah. No incluye cargador.",
     about: "Hidrolavadora portátil a batería para lavar auto, moto, bicicleta, patio, muebles de jardín y todo lo que pida un buen chorro de agua. Sin cables y sin enchufe, se lleva a cualquier parte.",
-    features: ["Peso: aprox. 2 kg sin batería","Presión máxima de hasta 24 bar y caudal de hasta 240 l/h (modelo Hypresso 18/24)", "Sistema Power X-Change de 18 V", "Puede tomar agua de un balde, tanque o pileta con su manguera de aspiración de 5 m con filtro", "Lanza con extensiones y boquilla regulable", "Botella para aplicar espuma o detergente", "Incluye 1 batería de 2,5 Ah. No incluye cargador"],
-    condition: "Casi nada de uso.",
+    features: ["Peso: aprox. 2 kg sin batería", "Presión máxima de hasta 24 bar y caudal de hasta 240 l/h (modelo Hypresso 18/24)", "Sistema Power X-Change de 18 V", "Puede tomar agua de un balde, tanque o pileta con su manguera de aspiración de 5 m con filtro", "Lanza con extensiones y boquilla regulable", "Botella para aplicar espuma o detergente"],
+    ours: ["Casi no la usamos", "Incluye 1 batería de 2,5 Ah", "!No incluye cargador"],
     images: [
       "hidrolavadora/1.webp",
     ],
@@ -651,8 +731,8 @@ const products = [
     badge: "great", badgeText: "Casi nuevo",
     desc: "Dispenser de agua frío y calor para bidón de 20 litros, color negro. Tamika DIS-001.",
     about: "Dispenser de agua con salida de agua fría y caliente, para tener siempre a mano agua lista para tomar, cebar mate, preparar un té o una sopa instantánea, sin esperar a que hierva la pava.",
-    features: ["Medidas: 100 cm de alto × 30 cm de ancho × 30 cm de profundidad","Agua fría y caliente, con canillas separadas e identificadas (caliente / fría)","Estructura de plástico y chapa","Para bidón de 20 litros","Modelo Tamika DIS-001","Formato de pie, color negro","Panel superior con botones de control"],
-    condition: "Casi nuevo.",
+    features: ["Medidas: 100 cm de alto × 30 cm de ancho × 30 cm de profundidad", "Agua fría y caliente, con canillas separadas e identificadas (caliente / fría)", "Estructura de plástico y chapa", "Para bidón de 20 litros", "Modelo Tamika DIS-001", "Formato de pie, color negro", "Panel superior con botones de control"],
+    ours: ["Casi nuevo"],
     images: [
       "dispenser/1.jpg",
     ],
@@ -665,8 +745,8 @@ const products = [
     badge: "great", badgeText: "5 meses de uso",
     desc: "Horno eléctrico con función Airfryer KitchenAid de 22 litros, color negro. Incluye todos los accesorios.",
     about: "Horno eléctrico de mesada de KitchenAid con doble convección y función Airfryer. Hornea, gratina, tuesta y fríe con aire caliente en un solo equipo, con resultados parejos y crocantes, y sin tener que prender el horno de la cocina.",
-    features: ["Medidas: 47 cm de ancho × 33 cm de alto × 41,6 cm de profundidad · Peso: 17 kg","Capacidad de 22 litros", "Doble convección: el aire caliente circula para cocinar parejo", "Función Airfryer: crocante con poco o nada de aceite", "Pantalla digital con perilla de control", "Incluye todos los accesorios: bandeja, rejilla para la freidora y cerámica (piedra) para pizza", "Color negro, modelo KitchenAid RKCO224RBM"],
-    condition: "5 meses de uso. Incluye todos los accesorios: bandeja, rejilla para la freidora y cerámica para pizza.",
+    features: ["Medidas: 47 cm de ancho × 33 cm de alto × 41,6 cm de profundidad · Peso: 17 kg", "Capacidad de 22 litros", "Doble convección: el aire caliente circula para cocinar parejo", "Función Airfryer: crocante con poco o nada de aceite", "Pantalla digital con perilla de control", "Color negro, modelo KitchenAid RKCO224RBM"],
+    ours: ["5 meses de uso", "Incluye todos los accesorios: bandeja, rejilla para la freidora y cerámica para pizza", "!No incluye la sonda de temperatura"],
     images: [
       "horno/1.png",
       "horno/2.webp",
@@ -681,8 +761,8 @@ const products = [
     badge: "good", badgeText: "Sin plato interior",
     desc: "Microondas Samsung de 28 litros con grill y 900 W, color plata. Se vende sin el plato de adentro del microondas.",
     about: "Microondas Samsung de 28 litros con función grill para calentar, descongelar y también gratinar o dorar. Con 900 W de potencia y panel digital, es práctico para el día a día. Importante: se vende sin el plato giratorio interior.",
-    features: ["IMPORTANTE: no incluye el plato de adentro del microondas", "Medidas aprox. (según Fravega): 51,7 cm de ancho × 29,7 cm de alto × 44,4 cm de profundidad · Peso: 16 kg", "Capacidad de 28 litros", "Potencia de 900 W", "Función grill para gratinar y dorar", "Interior de cerámica (Ceramic Enamel), más fácil de limpiar", "Panel digital con perilla", "Color plata, modelo Samsung MG28F3K3T"],
-    condition: "No tiene el plato de adentro del microondas (el plato giratorio).",
+    features: ["Medidas aprox. (según Fravega): 51,7 cm de ancho × 29,7 cm de alto × 44,4 cm de profundidad · Peso: 16 kg", "Capacidad de 28 litros", "Potencia de 900 W", "Función grill para gratinar y dorar", "Interior de cerámica (Ceramic Enamel), más fácil de limpiar", "Panel digital con perilla", "Color plata, modelo Samsung MG28F3K3T"],
+    ours: ["!No tiene el plato de adentro del microondas (el plato giratorio)"],
     images: [
       "microondas/1.webp",
       "microondas/2.webp",
@@ -696,8 +776,8 @@ const products = [
     badge: "great", badgeText: "Como nuevo",
     desc: "iMac de 24\" con pantalla Retina 4.5K, chip M4, 16 GB RAM, 256 GB SSD. Color Plata.",
     about: "El iMac de 24\" con chip M4 reúne en una sola pieza la computadora, una pantalla Retina 4,5K y un diseño ultradelgado. Es ideal para trabajar, estudiar, editar fotos y video o llenar de color el escritorio, y se ve impecable en cualquier ambiente.",
-    features: ["Medidas: 46,1 cm de alto × 54,7 cm de ancho × 14,7 cm de profundidad (con base)", "Chip Apple M4", "16 GB de memoria RAM", "256 GB de almacenamiento SSD", "Pantalla Retina 4,5K de 24\" (4480 × 2520)", "Cámara de 12 MP con Encuadre centrado", "Sistema de 6 altavoces con audio espacial", "Color plata", "Incluye teclado, mouse y cables originales (sin caja)"],
-    condition: "Usado con cuidado y se nota. Pantalla, teclado, mouse y cables en perfecto estado, sin una marca. No tiene caja pero viene con todo lo original.",
+    features: ["Medidas: 46,1 cm de alto × 54,7 cm de ancho × 14,7 cm de profundidad (con base)", "Chip Apple M4", "Pantalla Retina 4,5K de 24\" (4480 × 2520)", "Cámara de 12 MP con Encuadre centrado", "Sistema de 6 altavoces con audio espacial"],
+    ours: ["Como nuevo: lo cuidamos mucho y se nota", "Pantalla, teclado, mouse y cables en perfecto estado, sin una sola marca", "Nuestra configuración: 16 GB de RAM, 256 GB de SSD, color plata", "Incluye teclado, mouse y cables originales"],
     images: [
       "imac/1.jpeg",
       "imac/WhatsApp Image 2026-06-29 at 13.07.13.jpeg",
@@ -714,7 +794,7 @@ function slug(n) {
     .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 }
 products.forEach(p => { p.slug = slug(p.name); p.noPhoto = !p.images.length; if (p.noPhoto) p.images = [PH]; });
-const waLink = p => `https://wa.me/${WP}?text=` + encodeURIComponent(`Hola! Me interesa "${p.name}" que publicaste. ¿Sigue disponible?`);
+const waLink = p => `https://wa.me/${WP}?text=` + encodeURIComponent(`Hola Nati y Fran! Me interesa "${p.name}". ¿Sigue disponible?`);
 
 function buildCard(p, idx) {
   const single = p.images.length === 1;
@@ -771,18 +851,65 @@ document.getElementById('grid').innerHTML = CATS.map(c => {
 document.getElementById('chips-in').innerHTML = CATS
   .filter(c => products.some(p => p.cat === c.id))
   .map(c => `<button class="chip" data-cat="${c.id}" onclick="goCat('${c.id}')">${c.name}</button>`).join('');
+
+// ── Barra de progreso de la mudanza (se calcula con los productos vendidos) ──
+(function renderProgress() {
+  const total = products.length;
+  const sold = products.filter(p => p.sold).length;
+  const left = total - sold;
+  const pct = total ? Math.round(sold / total * 100) : 0;
+  const msgs = [
+    [100, '🎉 ¡Lo logramos! Gracias a todos, ya vendimos todo. ¡Nos vamos de mudanza!'],
+    [75, '🚀 ¡Ya casi! Nos falta muy poquito para completar la mudanza. ¡Tu compra puede ser la última!'],
+    [50, '💪 ¡Más de la mitad! Gracias a quienes ya compraron. Ayudanos con lo que queda.'],
+    [25, '🙌 ¡Vamos avanzando! Cada compra nos acerca un paso más a la mudanza.'],
+    [0,  '📦 ¡Arrancamos! Cada compra nos ayuda a mudarnos. ¡Gracias por pasar!'],
+  ];
+  const msg = msgs.find(m => pct >= m[0])[1];
+  const el = document.getElementById('progress');
+  el.innerHTML = `
+    <div class="pg-top">
+      <span class="pg-title">🏡 Ayudanos a vender todo para poder mudarnos</span>
+      <span class="pg-count"><b style="color:#00a650">${pct}%</b><span class="pg-d"> · ${sold} de ${total} vendidos</span> · quedan ${left}</span>
+    </div>
+    <div class="pg-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso de ventas">
+      <div class="pg-fill" id="pg-fill"></div>
+      <span class="pg-pct">${pct}%</span>
+    </div>
+    <div class="pg-msg">${msg}</div>`;
+  setTimeout(() => {
+    document.getElementById('pg-fill').style.width = Math.max(pct, 3) + '%';
+  }, 80);
+})();
+
+document.getElementById('f-cta').href = 'https://wa.me/' + WP + '?text=' + encodeURIComponent('Hola! Vi tu publicación de la mudanza y quiero consultar por tus productos.');
+
+
 function goCat(id) {
   document.getElementById('cat-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-const catObs = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      const id = e.target.id.replace('cat-', '');
-      document.querySelectorAll('.chip').forEach(ch => { const on = ch.dataset.cat === id; ch.classList.toggle('active', on); if (on) { const bar = document.getElementById('chips'); bar.scrollTo({ left: ch.offsetLeft - 16, behavior: 'smooth' }); } });
+// Pestaña activa según el scroll (la última sección cuyo título ya pasó la barra)
+function updateActiveChip() {
+  if (document.body.classList.contains('view-detail')) return;
+  const cats = [...document.querySelectorAll('.cat')];
+  if (!cats.length) return;
+  let cur = cats[0];
+  cats.forEach(c => { if (c.getBoundingClientRect().top <= 130) cur = c; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = cats[cats.length - 1];
+  const id = cur.id.replace('cat-', '');
+  document.querySelectorAll('.chip').forEach(ch => {
+    const on = ch.dataset.cat === id;
+    if (on === ch.classList.contains('active')) return;
+    ch.classList.toggle('active', on);
+    if (on) {
+      const bar = document.getElementById('chips');
+      bar.scrollTo({ left: ch.offsetLeft - (bar.clientWidth - ch.offsetWidth) / 2, behavior: 'smooth' });
     }
   });
-}, { rootMargin: '-20% 0px -70% 0px' });
-document.querySelectorAll('.cat').forEach(el => catObs.observe(el));
+}
+window.addEventListener('scroll', updateActiveChip, { passive: true });
+window.addEventListener('resize', updateActiveChip);
+updateActiveChip();
 
 function setSlide(g, n) {
   const imgs = g.querySelectorAll('img');
@@ -884,20 +1011,20 @@ function renderDetail(p) {
           <span class="badge ${bc}">${p.badgeText}</span>
           <div class="d-price${p.sold?' sold':''}">${p.price}</div>
           <p class="d-short">${p.desc}</p>
-          ${p.stock ? '<div class="d-note">📷 Fotos ilustrativas del modelo. Pedime fotos reales del producto por WhatsApp.</div>' : ''}
+          ${p.stock ? '<div class="d-note">📷 Las fotos son ilustrativas del modelo. ¡Pedinos fotos reales por WhatsApp!</div>' : ''}
           ${p.sold ? '<span class="d-sold inline">Este producto ya fue vendido</span>' : `<a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}
           <ul class="d-perks">
-            ${p.stock ? '<li>📷 Las fotos son ilustrativas del modelo</li>' : '<li>✅ Producto usado, tal como se ve en las fotos</li>'}
-            <li>🤝 Trato directo con el vendedor</li>
-            <li>📍 Retiro en Escobar antes del 15 de diciembre, o en Villa del Parque después del 15 de diciembre</li>
-            <li>🚚 Si no, envío a coordinar</li>
+            ${p.stock ? '<li>📷 Las fotos son ilustrativas del modelo</li>' : '<li>✅ Lo tenemos tal como lo ves en las fotos</li>'}
+            <li>🤝 Hablás directo con nosotros, Nati y Fran</li>
+            <li>📍 Lo retirás en Escobar hasta el 15/12, o en Villa del Parque después</li>
+            <li>🚚 Si no podés retirarlo, lo coordinamos con vos</li>
           </ul>
         </div>
       </div>
     </div>
-    ${p.features ? `<div class="d-box d-section"><h2>Características</h2><ul class="d-feat">${p.features.map(f => `<li>${f}</li>`).join('')}</ul></div>` : ''}
+    ${p.ours ? `<div class="d-box d-section"><h2>Cómo lo tenemos nosotros</h2><ul class="d-feat d-ours">${[...p.ours, '!No viene en su caja'].map(f => f[0] === '!' ? `<li class="warn">${f.slice(1)}</li>` : `<li>${f}</li>`).join('')}</ul></div>` : ''}
+    ${p.features ? `<div class="d-box d-section"><h2>Características del producto</h2><ul class="d-feat">${p.features.map(f => `<li>${f}</li>`).join('')}</ul></div>` : ''}
     <div class="d-box d-section"><h2>Descripción</h2><p>${p.about || p.desc}</p></div>
-    <div class="d-box d-section"><h2>Estado del producto</h2><p>${p.condition}</p></div>
     <div class="d-box d-section"><h2>Productos relacionados</h2><div class="more-grid">${others}</div></div>
   `;
   document.getElementById('topbar-title').textContent = p.name;
