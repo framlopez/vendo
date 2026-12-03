@@ -1002,7 +1002,7 @@ document.getElementById('grid').innerHTML = CATS.map(c => {
     .sort((a, b) => (!!a[0].sold - !!b[0].sold) || (priceNum(a[0]) - priceNum(b[0]))); // disponibles primero, más barato primero
   if (!list.length) return '';
   return `<section class="cat" id="cat-${c.id}">
-    <h2 class="cat-title">${c.name} <small>${list.filter(([p]) => !p.sold).length} ${list.filter(([p]) => !p.sold).length === 1 ? 'producto' : 'productos'}</small></h2>
+    <h2 class="cat-title">${c.name} <small>${catCount(c.id) === 0 ? 'todo vendido 🎉' : catCount(c.id) + (catCount(c.id) === 1 ? ' producto' : ' productos')}</small></h2>
     <div class="grid">${list.map(([p, i]) => buildCard(p, i)).join('')}</div>
   </section>`;
 }).join('');
