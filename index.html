@@ -384,6 +384,16 @@
       .retiro-line::-webkit-scrollbar { display: none; }
       .retiro-line span { flex: 0 0 auto; white-space: nowrap; background: #f5f5f5; border-radius: 99px; padding: 6px 11px; font-size: 0.72rem; scroll-snap-align: start; }
     }
+    /* ── Precio con descuento (combo) ── */
+    .p-before { display:block; font-size:0.62em; font-weight:400; color:#999; text-decoration:line-through; line-height:1.5; }
+    .p-now { display:block; }
+    .p-off { font-style:normal; font-size:0.62em; font-weight:700; color:#00a650; margin-left:2px; white-space:nowrap; }
+    .p-save { display:block; font-size:0.58em; font-weight:600; color:#00a650; margin-top:3px; }
+    .d-price .p-before { font-size:0.5em; }
+    .d-price .p-off { font-size:0.45em; vertical-align:middle; }
+    .d-price .p-save { font-size:0.42em; }
+    .mp .p-before { display:inline; font-size:0.75rem; }
+    .buybar .bp .p-before { font-size:0.72rem; line-height:1.2; }
   </style>
 </head>
 <body>
@@ -685,7 +695,7 @@ const products = [
   },
   {
     name: "Juego 6 Sillas Harmony Jardín + Mesa Rattan 150x90 Alejo — Estructura Negra",
-    price: "$290.000",
+    price: "$250.000",
     badge: "great", badgeText: "Poco uso",
     desc: "Juego de jardín con mesa símil rattan de 150x90 cm Alejo y 6 sillas Harmony. Estructura negra.",
     about: "Juego de comedor de exterior con mesa símil rattan y 6 sillas, ideal para el patio, la galería o el jardín. Cómodo para reunir a toda la familia y fácil de mantener.",
@@ -788,6 +798,35 @@ const products = [
       "imac/imac-screenshot-2.png",
     ]
   },
+  {
+    name: "Sopladora Aspiradora Trituradora Einhell GC-EL 2500 E",
+    price: "$150.000",
+    badge: "good", badgeText: "Usada",
+    desc: "Sopladora, aspiradora y trituradora de hojas Einhell GC-EL 2500 E, eléctrica, de 2500 W.",
+    about: "Una sola herramienta para dejar el jardín limpio: sopla las hojas, las aspira y las tritura para que ocupen mucho menos. Cambia de modo sin herramientas y tiene ruedas y correa para trabajar sin cansar la espalda.",
+    features: ["3 en 1: sopladora, aspiradora y trituradora de hojas", "Potencia de 2500 W (eléctrica, con cable)", "Velocidad del aire de hasta 240 km/h", "Bolsa recolectora de 40 L; tritura las hojas hasta 1/10 de su volumen", "Control de velocidad electrónico", "2 ruedas guía y correa de transporte regulable", "Tubo de succión grande de 2 piezas", "Peso: 3,13 kg"],
+    ours: [],
+    images: [
+      "sopladora/1.webp",
+    ],
+    stock: true
+  },
+  {
+    name: "COMBO Jardín Einhell: Cortacésped + Bordeadora + Sopladora de regalo",
+    price: "$600.000",
+    badge: "great", badgeText: "🎁 Sopladora de regalo",
+    desc: "Llevate el cortacésped y la bordeadora Einhell, y la sopladora aspiradora trituradora va de regalo.",
+    about: "El combo completo para mantener el jardín: cortás el pasto, prolijás los bordes y juntás las hojas. Pagás el cortacésped y la bordeadora, y la sopladora aspiradora trituradora te la regalamos.",
+    features: ["Cortacésped Einhell GE-CM 36/37 Li: 37 cm de corte y bolsa de 45 L", "Bordeadora Einhell GE-CT 18/28 Li: 28 cm de corte", "Sopladora aspiradora trituradora Einhell GC-EL 2500 E: 2500 W, eléctrica con cable", "Cortacésped y bordeadora usan el mismo sistema de baterías Power X-Change de 18 V"],
+    ours: ["Cortacésped y bordeadora: 10 meses de uso, en excelentísimo estado", "El cortacésped incluye 2 baterías de 4,0 Ah y 1 cargador", "La sopladora aspiradora trituradora te la llevás de regalo 🎁", "!La bordeadora es solo la herramienta: no trae batería ni cargador propios"],
+    images: [
+      "cortacesped/1.webp",
+      "bordeadora/1.jpg",
+      "sopladora/1.webp",
+    ],
+    combo: ["Cortacésped Inalámbrico", "Bordeadora Inalámbrica", "Sopladora Aspiradora"],
+    stock: true
+  },
 ];
 
 function slug(n) {
@@ -795,6 +834,24 @@ function slug(n) {
     .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 }
 products.forEach(p => { p.slug = slug(p.name); p.noPhoto = !p.images.length; if (p.noPhoto) p.images = [PH]; });
+// un combo deja de estar disponible si se vende cualquiera de sus partes
+products.filter(c => c.combo).forEach(c => {
+  if (c.combo.some(k => products.some(x => !x.combo && x.name.startsWith(k) && x.sold))) c.sold = true;
+});
+// precio "antes" del combo = lo que saldrían sus partes por separado
+const numPrice = t => +t.replace(/\D/g, '');
+const fmtPrice = n => '$' + n.toLocaleString('es-AR');
+products.filter(c => c.combo).forEach(c => {
+  const total = c.combo.reduce((acc, k) => {
+    const x = products.find(y => !y.combo && y.name.startsWith(k));
+    return acc + (x ? numPrice(x.price) : 0);
+  }, 0);
+  const ahorro = total - numPrice(c.price);
+  if (ahorro > 0) { c.before = fmtPrice(total); c.save = fmtPrice(ahorro); c.off = Math.round(ahorro / total * 100); }
+});
+const priceHTML = p => p.before
+  ? `<span class="p-before">${p.before}</span><span class="p-now">${p.price} <em class="p-off">${p.off}% OFF</em></span><span class="p-save">Ahorrás ${p.save}</span>`
+  : p.price;
 const waLink = p => `https://wa.me/${WP}?text=` + encodeURIComponent(`Hola Nati y Fran! Me interesa "${p.name}". ¿Sigue disponible?`);
 
 function buildCard(p, idx) {
@@ -817,7 +874,7 @@ function buildCard(p, idx) {
       ${imgs}${nav}
     </div>
     <div class="body">
-      <div class="price">${p.price}</div>
+      <div class="price">${priceHTML(p)}</div>
       <div class="name">${p.name}</div>
       <span class="badge ${bc}">${p.badgeText}</span>
       ${p.sold ? '' : `<a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>`}
@@ -828,7 +885,7 @@ function buildCard(p, idx) {
 
 const CATS = [
   { id: 'tecnologia',   name: 'Tecnología',        items: ['MacBook', 'iPhone', 'Apple Pencil', 'Funda con Teclado', 'Magic Keyboard', 'DJI', 'iMac'] },
-  { id: 'jardin',       name: 'Jardín',            items: ['Cortacésped', 'Bordeadora', 'Tijera Recortasetos', 'Pala Cuadrada', 'Extractor de Maleza', 'Juego 6 Sillas', 'Hidrolavadora'] },
+  { id: 'jardin',       name: 'Jardín',            items: ['Cortacésped', 'Bordeadora', 'Tijera Recortasetos', 'Pala Cuadrada', 'Extractor de Maleza', 'Juego 6 Sillas', 'Hidrolavadora', 'Sopladora'] },
   { id: 'deportes',     name: 'Deportes y bicis',  items: ['Bicicleta'] },
   { id: 'hogar',        name: 'Hogar',             items: ['Cafetera', 'Roomba', 'Braava', 'Colchón', 'Lavarropas', 'Dispenser', 'Horno Eléctrico', 'Microondas'] },
 ];
@@ -855,8 +912,9 @@ document.getElementById('chips-in').innerHTML = CATS
 
 // ── Barra de progreso de la mudanza (se calcula con los productos vendidos) ──
 (function renderProgress() {
-  const total = products.length;
-  const sold = products.filter(p => p.sold).length;
+  const singles = products.filter(p => !p.combo);
+  const total = singles.length;
+  const sold = singles.filter(p => p.sold).length;
   const left = total - sold;
   const pct = total ? Math.round(sold / total * 100) : 0;
   const msgs = [
@@ -994,10 +1052,10 @@ function renderDetail(p) {
   const others = relatedTo(p).map(x => `
     <div class="mini" onclick="openProduct('${x.slug}')">
       <img src="${enc(x.images[0])}" alt="${x.name}" loading="lazy">
-      <div><div class="mp">${x.price}</div><div class="mn">${x.name}</div></div>
+      <div><div class="mp">${x.before ? `<small class="p-before">${x.before}</small> ` : ''}${x.price}</div><div class="mn">${x.name}</div></div>
     </div>`).join('');
   document.getElementById('detail').innerHTML = `
-    <div class="buybar"><span class="bp">${p.price}</span>${p.sold ? '<span class="d-sold" style="flex:1">Vendido</span>' : `<a href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}</div>
+    <div class="buybar"><span class="bp">${p.before ? `<small class="p-before">${p.before}</small>` : ''}${p.price}</span>${p.sold ? '<span class="d-sold" style="flex:1">Vendido</span>' : `<a href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}</div>
     <div class="d-box">
       <div class="d-main">
         ${p.noPhoto ? '<div></div>' : `<div class="d-thumbs">${thumbs}</div>`}
@@ -1010,7 +1068,7 @@ function renderDetail(p) {
           <div class="d-cond">Usado · 1 unidad</div>
           <h1 class="d-title">${p.name}</h1>
           <span class="badge ${bc}">${p.badgeText}</span>
-          <div class="d-price${p.sold?' sold':''}">${p.price}</div>
+          <div class="d-price${p.sold?' sold':''}">${priceHTML(p)}</div>
           <p class="d-short">${p.desc}</p>
           ${p.stock ? '<div class="d-note">📷 Las fotos son ilustrativas del modelo. ¡Pedinos fotos reales por WhatsApp!</div>' : ''}
           ${p.sold ? '<span class="d-sold inline">Este producto ya fue vendido</span>' : `<a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}
