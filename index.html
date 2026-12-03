@@ -394,6 +394,14 @@
     .d-price .p-save { font-size:0.42em; }
     .mp .p-before { display:inline; font-size:0.75rem; }
     .buybar .bp .p-before { font-size:0.72rem; line-height:1.2; }
+    /* ── Etiqueta de energía (batería / cable) ── */
+    .pw { align-self:flex-start; font-size:0.72rem; font-weight:700; border-radius:4px; padding:3px 7px; line-height:1.3; }
+    .pw-ok { background:#e6f4ea; color:#1e7e34; }
+    .pw-no { background:#fdecea; color:#b3261e; }
+    .pw-plug, .pw-info { background:#eef1f5; color:#374151; }
+    .card.sold .pw { opacity:0.55; }
+    .pw-big { font-size:0.86rem; padding:6px 10px; }
+    @media (max-width: 768px) { .card .pw { font-size:0.62rem; padding:2px 5px; } }
   </style>
 </head>
 <body>
@@ -447,6 +455,7 @@ const products = [
     name: "DJI Mic — Micrófonos Omnidireccionales",
     price: "$200.000",
     badge: "great", badgeText: "Como nuevo",
+    power: ["info", "🎙️ 2 micrófonos + receptor"],
     desc: "Kit de 2 transmisores + 1 receptor inalámbrico. Audio profesional para video y streaming.",
     about: "Sistema de micrófonos inalámbricos para grabar audio de calidad profesional con tu cámara, celular o notebook, sin cables de por medio. Ideal para videos, entrevistas, reels, clases y streaming.",
     features: ["Medidas (según DJI): transmisor 47,3 × 30,4 × 20 mm (30 g) · receptor 47,4 × 32,2 × 17,4 mm (25 g) · estuche de carga 103 × 62 × 41,5 mm (162 g)", "Alcance de hasta 250 m sin obstáculos (según DJI)", "Autonomía de aprox. 5,5 horas por transmisor y hasta unas 15 horas con el estuche (según DJI)", "Reducción de ruido", "Transmisores livianos con clip y base magnética", "Compatible con cámaras (salida de 3,5 mm), celulares y notebooks mediante adaptadores"],
@@ -466,6 +475,7 @@ const products = [
     name: "Apple Pencil 2da Generación",
     price: "$100.000",
     badge: "great", badgeText: "Como nuevo",
+    power: ["info", "✏️ Carga magnética en el iPad"],
     desc: "Compatible con iPad Pro y Air. Carga magnética, cambio de modo con doble toque.",
     about: "El lápiz de Apple para tomar notas, dibujar, diseñar o firmar documentos con precisión. Se pega al costado del iPad, se carga y se empareja solo, sin cables ni baterías aparte.",
     features: ["Medidas: 166 mm de largo × 8,9 mm de diámetro · Peso: 20,7 g", "Se carga y se empareja de forma magnética al costado del iPad", "Doble toque para cambiar de herramienta (por ejemplo, de lápiz a goma)", "Sensibilidad a la presión y a la inclinación", "Muy baja latencia: el trazo acompaña a la mano", "Compatible con iPad Pro de 11\" (1.ª a 4.ª gen.), iPad Pro de 12,9\" (3.ª a 6.ª gen.), iPad Air (4.ª gen. en adelante) e iPad mini (6.ª gen.)"],
@@ -478,6 +488,7 @@ const products = [
     name: "Funda con Teclado — iPad Pro 11\"",
     price: "$80.000",
     badge: "great", badgeText: "Como nuevo",
+    power: ["info", "⌨️ Para iPad Pro 11\""],
     desc: "Funda inteligente con teclado integrado para iPad Pro 11\". Smart Connector, sin Bluetooth.",
     about: "Funda inteligente con teclado integrado para el iPad Pro de 11\". Convierte el iPad en una especie de notebook para escribir cómodo, y lo protege cuando lo llevás con vos.",
     features: ["Teclado integrado de tamaño completo", "Se conecta por el Smart Connector: sin Bluetooth, sin cables y sin necesidad de cargarlo", "Cubre la pantalla y el dorso del iPad cuando no lo usás", "Para iPad Pro de 11\""],
@@ -491,6 +502,7 @@ const products = [
     name: "Cafetera Philips 5500 LatteGo",
     price: "$700.000",
     badge: "good", badgeText: "Buen estado",
+    power: ["info", "☕ Con jarra de leche LatteGo"],
     desc: "Superautomática con sistema LatteGo. Muele, prepara y limpia sola. Un toque para café con leche.",
     about: "Cafetera superautomática que muele el grano, prepara la bebida y se limpia casi sola. Con un toque tenés espresso, café largo o café con leche espumada, sin tubos de leche difíciles de limpiar.",
     features: ["Medidas aprox. (serie 5500, según Philips): 24,6 cm de ancho × 37,2 cm de alto × 43,3 cm de profundidad · Peso: unos 8 kg", "Sistema de leche LatteGo: solo dos piezas, sin tubos, se enjuaga en segundos", "Molinillo 100 % cerámico con 12 niveles de molienda", "Filtro AquaClean para tomar agua filtrada y espaciar el descalcificado", "Pantalla con selección de bebidas en un toque", "Bomba de 15 bar de presión"],
@@ -510,6 +522,7 @@ const products = [
     name: "MacBook Pro 13\" — Chip M1",
     price: "$800.000",
     badge: "good", badgeText: "Buen estado",
+    power: ["info", "💻 Chip M1 · 512 GB SSD"],
     desc: "Chip Apple M1, 512 GB SSD. Pantalla Retina, batería y rendimiento excelentes.",
     about: "La MacBook Pro de 13\" con chip Apple M1 combina un rendimiento muy alto con una batería de larguísima duración. Es ideal para trabajar, estudiar, editar fotos y video o programar, y se mantiene rápida y silenciosa incluso con tareas pesadas.",
     features: ["Medidas: 30,41 cm de ancho × 21,24 cm de profundidad × 1,56 cm de alto · Peso: 1,4 kg", "Chip Apple M1 con CPU de 8 núcleos", "Pantalla Retina de 13,3\" (2560 × 1600) con True Tone y gama de colores amplia P3", "Touch Bar y Touch ID para desbloquear y pagar con la huella", "Hasta 20 horas de batería (reproducción de video, según Apple)", "2 puertos Thunderbolt / USB 4", "Cámara FaceTime HD y micrófonos de calidad de estudio", "Teclado retroiluminado Magic Keyboard"],
@@ -528,6 +541,7 @@ const products = [
     name: "iRobot Roomba J7+",
     price: "$500.000",
     badge: "good", badgeText: "Buen estado",
+    power: ["info", "🤖 Con base que la vacía sola"],
     desc: "Aspiradora robot con base de vaciado automático, detección de obstáculos y Wi-Fi.",
     about: "Robot aspirador con inteligencia para esquivar lo que se cruza en su camino. Con la base Clean Base se vacía solo, así que te olvidás de la aspiradora durante semanas.",
     features: ["Medidas del robot: 33,8 cm de diámetro × 8,6 cm de alto · Peso: 3,4 kg", "PrecisionVision Navigation: reconoce y evita obstáculos como cables, medias y desechos de mascotas", "Base de vaciado automático Clean Base (las bolsas guardan hasta unos 60 días de suciedad, según iRobot)", "Mapeo del hogar y control por habitaciones desde la app iRobot Home", "Conexión Wi-Fi y compatible con asistentes de voz", "Cepillos de goma multisuperficie, buenos para pisos duros y alfombras"],
@@ -543,6 +557,7 @@ const products = [
     name: "iRobot Braava Jet M6",
     price: "$400.000",
     badge: "good", badgeText: "Buen estado",
+    power: ["info", "💧 Robot que trapea"],
     desc: "Robot trapeador con Wi-Fi y mapeo inteligente. Ideal en combo con el Roomba.",
     about: "Robot trapeador que lava y repasa el piso solo. Se combina con el Roomba: primero aspira, después trapea, para dejar la casa limpia sin esfuerzo.",
     features: ["Medidas: 26,9 × 26,9 cm y 8,9 cm de alto · Peso: 2,2 kg", "Precision Jet Spray: rocía agua justo delante del robot para aflojar la suciedad pegada", "Funciona con paños húmedos (para fregar) y secos (para barrer polvo y pelos): detecta el paño y elige el modo solo", "Navegación con mapeo inteligente Imprint, con zonas de exclusión y limpieza por habitación", "Conexión Wi-Fi y control desde la app iRobot Home", "Se puede coordinar con un Roomba compatible: aspira y después trapea"],
@@ -559,6 +574,7 @@ const products = [
     name: "iPhone 14 Pro Max",
     price: "$200.000",
     badge: "good", badgeText: "Buen estado",
+    power: ["no", "⚠️ Vidrio trasero quebrado"],
     desc: "Chip A16, cámara 48 MP, Dynamic Island, pantalla ProMotion 6.7\".",
     about: "El iPhone más completo de su generación: pantalla grande y fluida, cámara principal de 48 MP y el chip A16 Bionic, con la Dynamic Island que cambia la forma de interactuar con las notificaciones.",
     features: ["Medidas: 160,7 × 77,6 × 7,85 mm · Peso: 240 g", "Chip A16 Bionic", "Pantalla Super Retina XDR OLED de 6,7\" con ProMotion (hasta 120 Hz) y Always-On", "Dynamic Island", "Cámara principal de 48 MP + ultra gran angular de 12 MP + teleobjetivo de 12 MP (zoom óptico 3x)", "Cámara frontal de 12 MP con enfoque automático", "Face ID", "Modo Acción, Detección de choques y SOS de emergencia vía satélite", "Conexión 5G"],
@@ -577,6 +593,7 @@ const products = [
     name: "Magic Keyboard — Gris Espacial (ES)",
     price: "$100.000",
     badge: "good", badgeText: "Buen estado",
+    power: ["info", "⌨️ Bluetooth · en español"],
     desc: "Bluetooth, QWERTY Español, Gris Espacial. Ultra delgado, batería recargable.",
     about: "Teclado inalámbrico de Apple, delgado y muy cómodo para escribir. Se empareja fácil con Mac, iPad y iPhone, y la batería recargable dura mucho tiempo con una sola carga.",
     features: ["Conexión Bluetooth", "Diseño ultradelgado de perfil bajo, con mecanismo de tijera para un tecleo preciso y silencioso", "Batería recargable integrada"],
@@ -593,10 +610,11 @@ const products = [
     name: "Cortacésped Inalámbrico Einhell GE-CM 36/37 Li — 2 baterías 4,0Ah + 1 cargador",
     price: "$500.000",
     badge: "great", badgeText: "Excelente estado",
+    power: ["ok", "🔋 Con 2 baterías + cargador"],
     desc: "Cortacésped inalámbrico Einhell GE-CM 36/37 Li. Incluye 2 baterías de 4,0 Ah y 1 cargador.",
     about: "Cortacésped a batería de la línea Power X-Change de Einhell: sin cable, sin nafta y bastante silencioso. Con dos baterías de 18 V trabaja a 36 V, y las mismas baterías sirven para el resto de las herramientas de la línea (como la bordeadora y la hidrolavadora).",
     features: ["Medidas aprox.: 85 cm de largo × 47 cm de ancho × 37 cm de alto · Peso: unos 14 kg sin baterías", "Ancho de corte de 37 cm", "Bolsa recolectora de 45 L", "Recomendado para jardines de hasta unos 400 m²", "Altura de corte regulable desde una sola palanca central (6 posiciones, de 25 a 75 mm)", "Mango guía ajustable en altura", "Sistema Power X-Change: las baterías se comparten con otras herramientas Einhell de 18 V"],
-    ours: ["10 meses de uso: lo usamos una vez cada 15 días", "Está en excelentísimo estado", "Incluye 2 baterías de 4,0 Ah y 1 cargador"],
+    ours: ["10 meses de uso: lo usamos una vez cada 15 días", "Está en excelentísimo estado", "🔋 Viene con 2 baterías de 4,0 Ah y 1 cargador"],
     images: [
       "cortacesped/1.webp",
       "cortacesped/2.webp",
@@ -605,13 +623,14 @@ const products = [
     stock: true
   },
   {
-    name: "Bordeadora Inalámbrica Einhell GE-CT 18/28 Li (solo herramienta)",
+    name: "Bordeadora Inalámbrica Einhell GE-CT 18/28 Li — SIN batería ni cargador",
     price: "$100.000",
     badge: "great", badgeText: "Excelente estado",
-    desc: "Bordeadora inalámbrica Einhell GE-CT 18/28 Li. Se vende solo la herramienta, sin batería ni cargador.",
+    power: ["no", "🚫 Sin batería ni cargador"],
+    desc: "Bordeadora inalámbrica Einhell GE-CT 18/28 Li. La vendemos sin batería ni cargador.",
     about: "Bordeadora a batería para prolijar bordes, canteros y rincones del jardín. Liviana, sin cables ni nafta, ideal para completar el trabajo del cortacésped.",
     features: ["Peso: unos 2,2 kg (solo la herramienta, según Einhell)", "Ancho de corte de 28 cm", "Hilo de nailon de 1,6 mm con avance automático", "Cabezal inclinable y mango telescópico para adaptar la altura y llegar a los bordes", "Protector metálico para cuidar flores y plantas", "Sistema Power X-Change de 18 V (comparte baterías con otras herramientas Einhell)"],
-    ours: ["10 meses de uso: la usamos una vez cada 20 días", "Está en excelentísimo estado", "!Se vende solo la herramienta: no incluye batería ni cargador"],
+    ours: ["10 meses de uso: la usamos una vez cada 20 días", "Está en excelentísimo estado", "!La vendemos SIN batería y SIN cargador: es solo la herramienta", "Funciona con baterías Einhell Power X-Change de 18 V"],
     images: [
       "bordeadora/1.jpg",
       "bordeadora/2.jpg",
@@ -623,6 +642,7 @@ const products = [
     name: "Tijera Recortasetos Extensible Gardena Telecut",
     price: "$50.000",
     badge: "great", badgeText: "Poco uso",
+    power: ["info", "✂️ Manual · extensible"],
     desc: "Tijera recortasetos extensible Gardena Telecut. Acero, mango antideslizante, color celeste.",
     about: "Tijera manual para recortar setos y arbustos, con mango telescópico para llegar más lejos sin subirte a una escalera. Corta limpio y es cómoda de usar.",
     features: ["Mango telescópico: alcance extensible de aprox. 70 a 90 cm", "Hojas de acero para un corte limpio", "Mango antideslizante, color celeste", "Línea Gardena: marca alemana de herramientas de jardín"],
@@ -638,6 +658,7 @@ const products = [
     name: "Pala Cuadrada Gardena Ergoline — Acero",
     price: "$100.000",
     badge: "great", badgeText: "Poco uso",
+    power: ["info", "🌱 Manual · de acero"],
     desc: "Pala cuadrada Gardena Ergoline de acero. Color gris. Ideal para jardinería.",
     about: "Pala de jardín de la línea ErgoLine de Gardena, pensada para cavar y trasplantar con menos esfuerzo. Su diseño ergonómico cuida la espalda y las manos en trabajos largos.",
     features: ["Hoja cuadrada de acero, buena para remover y trasplantar tierra", "Mango en D ancho que se agarra cómodo con ambas manos", "Reposapiés ancho con perfil especial para apoyar el pie y hundir la pala sin esfuerzo", "Línea ErgoLine de Gardena", "Color gris"],
@@ -653,6 +674,7 @@ const products = [
     name: "Extractor de Maleza (Saca Yuyo) Gardena 0351826",
     price: "$75.000",
     badge: "great", badgeText: "Poco uso",
+    power: ["info", "🌿 Manual · sin agacharte"],
     desc: "Extractor de malezas (saca yuyos) para jardín, Gardena ref. 0351826.",
     about: "Herramienta manual para sacar yuyos y malezas de raíz, de pie y sin agacharte. Sin químicos: es la forma más cuidadosa de dejar el jardín o el patio prolijo.",
     features: ["Se usa de pie, sin inclinarse: más cómodo para la espalda", "Cuchillas angostas que penetran en la tierra y sacan la raíz completa", "Mecanismo expulsor para descartar la maleza sin tocarla", "Funcionamiento 100 % mecánico, sin químicos", "Largo aproximado de 1 metro"],
@@ -667,6 +689,7 @@ const products = [
     name: "Bicicleta Mountain Bike Vairo XR 3.5 R29 — Freno a disco",
     price: "$300.000",
     badge: "great", badgeText: "Poco uso",
+    power: ["info", "🚲 Rodado 29 · freno a disco"],
     desc: "Mountain bike Vairo XR 3.5, rodado 29, con frenos a disco.",
     about: "Mountain bike rodado 29, con frenos a disco y cambios para recorrer calle, caminos de tierra y senderos. Una bici cómoda y versátil para pasear, hacer ejercicio o ir a trabajar.",
     features: ["Rodado 29", "Frenos a disco", "Cuadro de aluminio", "21 velocidades con componentes Shimano", "Modelo Vairo XR 3.5"],
@@ -681,11 +704,12 @@ const products = [
   {
     name: "Juego Colchón y Sommier Multiflex Caribe Classic Doble Pillow Top — 2 ½ Plazas (140x190)",
     price: "$250.000",
-    badge: "great", badgeText: "Poco uso",
-    desc: "Juego de colchón y sommier Multiflex Caribe Classic doble pillow top. Espuma de alta densidad (30 kg/m³). Color blanco, 2 ½ plazas, medida 140x190.",
+    badge: "great", badgeText: "🎁 Con regalos",
+    power: ["ok", "🎁 Almohadas, sábanas y cubre colchón"],
+    desc: "Colchón y sommier Multiflex Caribe Classic doble pillow top, 2 ½ plazas (140x190), blanco. De regalo: 4 almohadas, un juego de sábanas y un cubre colchón.",
     about: "Juego de colchón y sommier de espuma de alta densidad, con doble pillow top para sumar una capa extra de confort. Una medida cómoda para dormir de a dos o con espacio de sobra.",
     features: ["Medida 140 x 190 cm (2 ½ plazas)", "Espuma de alta densidad de 30 kg/m³", "Doble pillow top: capa superior acolchada para más confort"],
-    ours: ["Lo usamos solo 10 veces", "Nuestra medida: 140 × 190 cm (2 ½ plazas), color blanco", "Se vende el juego completo: colchón y sommier"],
+    ours: ["🎁 Todo de regalo: 4 almohadas, un juego de sábanas y un cubre colchón", "Lo usamos solo 10 veces", "Nuestra medida: 140 × 190 cm (2 ½ plazas), color blanco", "Se vende el juego completo: colchón y sommier"],
     images: [
       "colchon/1.webp",
       "colchon/2.webp",
@@ -697,6 +721,7 @@ const products = [
     name: "Juego 6 Sillas Harmony Jardín + Mesa Rattan 150x90 Alejo — Estructura Negra",
     price: "$250.000",
     badge: "great", badgeText: "Poco uso",
+    power: ["info", "🪑 Mesa + 6 sillas"],
     desc: "Juego de jardín con mesa símil rattan de 150x90 cm Alejo y 6 sillas Harmony. Estructura negra.",
     about: "Juego de comedor de exterior con mesa símil rattan y 6 sillas, ideal para el patio, la galería o el jardín. Cómodo para reunir a toda la familia y fácil de mantener.",
     features: ["Medidas: mesa de 150 × 90 cm y 75 cm de alto · cada silla: 45 cm de ancho × 44 cm de profundidad × 84 cm de alto", "Mesa símil rattan de 150 x 90 cm (marca Alejo)", "6 sillas Harmony", "Pensado para exterior: patio, galería o jardín"],
@@ -711,6 +736,7 @@ const products = [
     name: "Lavarropas Whirlpool 10 kg — 1400 rpm",
     price: "$200.000",
     badge: "good", badgeText: "4 años de uso",
+    power: ["info", "🧺 10 kg · carga frontal"],
     desc: "Lavarropas Whirlpool de carga frontal con motor Inverter, capacidad de 10 kg y centrifugado de 1400 rpm.",
     about: "Lavarropas Whirlpool de gran capacidad, ideal para familias numerosas o para lavar prendas voluminosas en una sola tanda, con un centrifugado potente que deja la ropa más seca.",
     features: ["Medidas: 59,5 cm de ancho × 85 cm de alto × 64 cm de profundidad", "Carga frontal con motor Inverter", "16 programas de lavado", "Capacidad de 10 kg", "Centrifugado de hasta 1400 rpm: la ropa sale más seca y se seca más rápido", "Gran capacidad para acolchados, frazadas y ropa de cama", "Marca Whirlpool"],
@@ -726,6 +752,7 @@ const products = [
     name: "Hidrolavadora Inalámbrica Einhell — 1 batería 2,5Ah (sin cargador)",
     price: "$200.000",
     badge: "great", badgeText: "Casi sin uso",
+    power: ["no", "🔋 1 batería · sin cargador"],
     desc: "Hidrolavadora inalámbrica Einhell, color rojo. Incluye 1 batería de 2,5 Ah. No incluye cargador.",
     about: "Hidrolavadora portátil a batería para lavar auto, moto, bicicleta, patio, muebles de jardín y todo lo que pida un buen chorro de agua. Sin cables y sin enchufe, se lleva a cualquier parte.",
     features: ["Peso: aprox. 2 kg sin batería", "Presión máxima de hasta 24 bar y caudal de hasta 240 l/h (modelo Hypresso 18/24)", "Sistema Power X-Change de 18 V", "Puede tomar agua de un balde, tanque o pileta con su manguera de aspiración de 5 m con filtro", "Lanza con extensiones y boquilla regulable", "Botella para aplicar espuma o detergente"],
@@ -740,6 +767,7 @@ const products = [
     name: "Dispenser de Agua Frío y Calor 20 Lts Tamika DIS-001 — Negro",
     price: "$100.000",
     badge: "great", badgeText: "Casi nuevo",
+    power: ["info", "💧 Agua fría y caliente"],
     desc: "Dispenser de agua frío y calor para bidón de 20 litros, color negro. Tamika DIS-001.",
     about: "Dispenser de agua con salida de agua fría y caliente, para tener siempre a mano agua lista para tomar, cebar mate, preparar un té o una sopa instantánea, sin esperar a que hierva la pava.",
     features: ["Medidas: 100 cm de alto × 30 cm de ancho × 30 cm de profundidad", "Agua fría y caliente, con canillas separadas e identificadas (caliente / fría)", "Estructura de plástico y chapa", "Para bidón de 20 litros", "Modelo Tamika DIS-001", "Formato de pie, color negro", "Panel superior con botones de control"],
@@ -754,6 +782,7 @@ const products = [
     name: "Horno Eléctrico Airfryer KitchenAid 22L RKCO224RBM — Negro",
     price: "$300.000",
     badge: "great", badgeText: "5 meses de uso",
+    power: ["info", "🍟 Horno + airfryer · 22 L"],
     desc: "Horno eléctrico con función Airfryer KitchenAid de 22 litros, color negro. Incluye todos los accesorios.",
     about: "Horno eléctrico de mesada de KitchenAid con doble convección y función Airfryer. Hornea, gratina, tuesta y fríe con aire caliente en un solo equipo, con resultados parejos y crocantes, y sin tener que prender el horno de la cocina.",
     features: ["Medidas: 47 cm de ancho × 33 cm de alto × 41,6 cm de profundidad · Peso: 17 kg", "Capacidad de 22 litros", "Doble convección: el aire caliente circula para cocinar parejo", "Función Airfryer: crocante con poco o nada de aceite", "Pantalla digital con perilla de control", "Color negro, modelo KitchenAid RKCO224RBM"],
@@ -770,6 +799,7 @@ const products = [
     name: "Microondas Samsung MG28F3K3T 28 Litros con Grill 900W — Plata (sin plato interior)",
     price: "$100.000",
     badge: "good", badgeText: "Sin plato interior",
+    power: ["info", "🔥 28 litros con grill"],
     desc: "Microondas Samsung de 28 litros con grill y 900 W, color plata. Se vende sin el plato de adentro del microondas.",
     about: "Microondas Samsung de 28 litros con función grill para calentar, descongelar y también gratinar o dorar. Con 900 W de potencia y panel digital, es práctico para el día a día. Importante: se vende sin el plato giratorio interior.",
     features: ["Medidas aprox. (según Fravega): 51,7 cm de ancho × 29,7 cm de alto × 44,4 cm de profundidad · Peso: 16 kg", "Capacidad de 28 litros", "Potencia de 900 W", "Función grill para gratinar y dorar", "Interior de cerámica (Ceramic Enamel), más fácil de limpiar", "Panel digital con perilla", "Color plata, modelo Samsung MG28F3K3T"],
@@ -785,6 +815,7 @@ const products = [
     name: "iMac 24\" Retina 4.5K — Chip M4",
     price: "$2.000.000",
     badge: "great", badgeText: "Como nuevo",
+    power: ["info", "🖥️ Chip M4 · 16 GB · 256 GB"],
     desc: "iMac de 24\" con pantalla Retina 4.5K, chip M4, 16 GB RAM, 256 GB SSD. Color Plata.",
     about: "El iMac de 24\" con chip M4 reúne en una sola pieza la computadora, una pantalla Retina 4,5K y un diseño ultradelgado. Es ideal para trabajar, estudiar, editar fotos y video o llenar de color el escritorio, y se ve impecable en cualquier ambiente.",
     features: ["Medidas: 46,1 cm de alto × 54,7 cm de ancho × 14,7 cm de profundidad (con base)", "Chip Apple M4", "Pantalla Retina 4,5K de 24\" (4480 × 2520)", "Cámara de 12 MP con Encuadre centrado", "Sistema de 6 altavoces con audio espacial"],
@@ -799,13 +830,14 @@ const products = [
     ]
   },
   {
-    name: "Sopladora Aspiradora Trituradora Einhell GC-EL 2500 E",
+    name: "Sopladora Aspiradora Trituradora Einhell GC-EL 2500 E — Eléctrica",
     price: "$150.000",
     badge: "good", badgeText: "Usada",
-    desc: "Sopladora, aspiradora y trituradora de hojas Einhell GC-EL 2500 E, eléctrica, de 2500 W.",
+    power: ["plug", "🔌 Eléctrica, no usa batería"],
+    desc: "Sopladora, aspiradora y trituradora de hojas Einhell GC-EL 2500 E, eléctrica (con cable), de 2500 W. No usa batería.",
     about: "Una sola herramienta para dejar el jardín limpio: sopla las hojas, las aspira y las tritura para que ocupen mucho menos. Cambia de modo sin herramientas y tiene ruedas y correa para trabajar sin cansar la espalda.",
     features: ["3 en 1: sopladora, aspiradora y trituradora de hojas", "Potencia de 2500 W (eléctrica, con cable)", "Velocidad del aire de hasta 240 km/h", "Bolsa recolectora de 40 L; tritura las hojas hasta 1/10 de su volumen", "Control de velocidad electrónico", "2 ruedas guía y correa de transporte regulable", "Tubo de succión grande de 2 piezas", "Peso: 3,13 kg"],
-    ours: [],
+    ours: ["🔌 Es eléctrica, se enchufa: no necesita batería"],
     images: [
       "sopladora/1.webp",
     ],
@@ -815,17 +847,83 @@ const products = [
     name: "COMBO Jardín Einhell: Cortacésped + Bordeadora + Sopladora de regalo",
     price: "$600.000",
     badge: "great", badgeText: "🎁 Sopladora de regalo",
-    desc: "Llevate el cortacésped y la bordeadora Einhell, y la sopladora aspiradora trituradora va de regalo.",
+    power: ["ok", "🔋 2 baterías + cargador (cortacésped)"],
+    desc: "Cortacésped (con 2 baterías y cargador) + bordeadora (sin batería) y la sopladora eléctrica va de regalo.",
     about: "El combo completo para mantener el jardín: cortás el pasto, prolijás los bordes y juntás las hojas. Pagás el cortacésped y la bordeadora, y la sopladora aspiradora trituradora te la regalamos.",
     features: ["Cortacésped Einhell GE-CM 36/37 Li: 37 cm de corte y bolsa de 45 L", "Bordeadora Einhell GE-CT 18/28 Li: 28 cm de corte", "Sopladora aspiradora trituradora Einhell GC-EL 2500 E: 2500 W, eléctrica con cable", "Cortacésped y bordeadora usan el mismo sistema de baterías Power X-Change de 18 V"],
-    ours: ["Cortacésped y bordeadora: 10 meses de uso, en excelentísimo estado", "El cortacésped incluye 2 baterías de 4,0 Ah y 1 cargador", "La sopladora aspiradora trituradora te la llevás de regalo 🎁", "!La bordeadora es solo la herramienta: no trae batería ni cargador propios"],
+    ours: ["Cortacésped y bordeadora: 10 meses de uso, en excelentísimo estado", "🔋 Cortacésped: viene con 2 baterías de 4,0 Ah y 1 cargador", "!Bordeadora: va SIN batería y SIN cargador propios (usa el mismo tipo de batería Power X-Change de 18 V del cortacésped)", "🔌 Sopladora: es eléctrica, se enchufa y no necesita batería", "La sopladora te la llevás de regalo 🎁"],
     images: [
+      "combo/1.jpg",
       "cortacesped/1.webp",
       "bordeadora/1.jpg",
       "sopladora/1.webp",
     ],
     combo: ["Cortacésped Inalámbrico", "Bordeadora Inalámbrica", "Sopladora Aspiradora"],
     stock: true
+  },
+  {
+    name: "COMBO Limpieza Robot: iRobot Roomba J7+ + Braava Jet M6",
+    price: "$780.000",
+    badge: "great", badgeText: "Combo 2 robots",
+    power: ["info", "🤖 Uno aspira, el otro trapea"],
+    desc: "Los dos robots juntos: el Roomba J7+ aspira y la Braava Jet M6 trapea.",
+    about: "La casa limpia sin esfuerzo: primero el Roomba aspira y se vacía solo en su base, y después la Braava trapea. Los dos se manejan desde la app de iRobot.",
+    features: ["iRobot Roomba J7+: aspira, esquiva obstáculos y se vacía solo en la base Clean Base", "iRobot Braava Jet M6: trapea con paños húmedos o barre en seco", "Se manejan desde la app iRobot Home y se pueden coordinar entre sí"],
+    ours: ["Los usamos poco y los dos funcionan perfecto", "El Roomba va con su base de carga"],
+    images: [
+      "combo/robots.jpg",
+      "roomba/1.jpeg",
+      "braava/1.jpeg",
+    ],
+    combo: ["iRobot Roomba", "iRobot Braava"]
+  },
+  {
+    name: "COMBO MacBook Pro 13\" M1 + Magic Keyboard",
+    price: "$820.000",
+    badge: "great", badgeText: "Combo con teclado",
+    power: ["info", "⌨️ Mac + teclado numérico"],
+    desc: "MacBook Pro 13\" M1 de 512 GB junto con nuestro Magic Keyboard con teclado numérico.",
+    about: "Una estación de trabajo lista para usar: la MacBook Pro con chip M1 y un teclado externo inalámbrico con números, ideal para escritorio.",
+    features: ["MacBook Pro 13\" con chip Apple M1 y 512 GB SSD", "Magic Keyboard Bluetooth gris espacial, en español, con teclado numérico"],
+    ours: ["MacBook: fue nuestra compañera de trabajo varios años; pantalla y batería impecables", "Teclado: tiene uso pero está muy bien tratado y funciona al 100 %", "!La MacBook tiene desgaste en la tapa", "!La MacBook tiene dos teclas sueltas, las flechas: con el teclado externo trabajás sin problema"],
+    images: [
+      "combo/macbook.jpg",
+      "macbook/1.jpeg",
+      "teclado/WhatsApp Image 2026-06-29 at 13.38.36.jpeg",
+    ],
+    combo: ["MacBook Pro", "Magic Keyboard"]
+  },
+  {
+    name: "COMBO Kit iPad: Apple Pencil 2da Gen + Funda con Teclado iPad Pro 11\"",
+    price: "$150.000",
+    badge: "great", badgeText: "Combo iPad",
+    power: ["info", "✏️ Lápiz + funda con teclado"],
+    desc: "Apple Pencil de 2da generación junto con la funda con teclado para iPad Pro 11\".",
+    about: "Todo para sacarle jugo al iPad: escribir cómodo con teclado y tomar notas o dibujar con el Apple Pencil.",
+    features: ["Apple Pencil 2da generación: carga magnética al costado del iPad", "Funda con teclado integrado para iPad Pro de 11\""],
+    ours: ["Apple Pencil: casi no lo usamos, sin marcas", "Funda con teclado: prácticamente sin uso, impecable", "!Es para iPad Pro de 11\": consultanos con tu modelo antes de comprar"],
+    images: [
+      "combo/ipad.jpg",
+      "pencil/D_NQ_NP_2X_941451-MLA74177098351_012024-F.webp",
+      "funda/1.jpeg",
+    ],
+    combo: ["Apple Pencil", "Funda con Teclado"]
+  },
+  {
+    name: "COMBO Jardín a mano: Pala Cuadrada + Extractor de Maleza Gardena",
+    price: "$140.000",
+    badge: "great", badgeText: "Combo jardín",
+    power: ["info", "🌱 2 herramientas manuales"],
+    desc: "La pala cuadrada y el saca yuyos Gardena juntos.",
+    about: "Dos herramientas Gardena para mantener el jardín: la pala para cavar y trasplantar, y el extractor para sacar yuyos de raíz sin agacharte.",
+    features: ["Pala cuadrada Gardena Ergoline de acero", "Extractor de maleza Gardena: se usa de pie, sin agacharte", "Son manuales: no usan batería"],
+    ours: ["Las dos tienen pocos usos"],
+    images: [
+      "combo/jardin-mano.jpg",
+      "pala/1.webp",
+      "extractor/1.webp",
+    ],
+    combo: ["Pala Cuadrada", "Extractor de Maleza"], stock: true
   },
 ];
 
@@ -876,6 +974,7 @@ function buildCard(p, idx) {
     <div class="body">
       <div class="price">${priceHTML(p)}</div>
       <div class="name">${p.name}</div>
+      ${p.power ? `<span class="pw pw-${p.power[0]}">${p.power[1]}</span>` : ''}
       <span class="badge ${bc}">${p.badgeText}</span>
       ${p.sold ? '' : `<a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>`}
       ${p.sold ? '<span class="btn-sold">Vendido</span>' : `<a class="cta" href="${waLink(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 <span class="lg">Contactar por </span>WhatsApp</a>`}
@@ -1067,6 +1166,7 @@ function renderDetail(p) {
         <div class="d-info">
           <div class="d-cond">Usado · 1 unidad</div>
           <h1 class="d-title">${p.name}</h1>
+          ${p.power ? `<span class="pw pw-${p.power[0]} pw-big">${p.power[1]}</span>` : ''}
           <span class="badge ${bc}">${p.badgeText}</span>
           <div class="d-price${p.sold?' sold':''}">${priceHTML(p)}</div>
           <p class="d-short">${p.desc}</p>
