@@ -981,7 +981,7 @@ document.getElementById('grid').innerHTML = CATS.map(c => {
   </section>`;
 }).join('');
 document.getElementById('chips-in').innerHTML = CATS
-  .filter(c => products.some(p => p.cat === c.id))
+  .filter(c => catCount(c.id) > 0) // sin disponibles: no va en la navegación, pero sigue en el listado
   .map(c => `<button class="chip" data-cat="${c.id}" onclick="goCat('${c.id}')">${c.name}</button>`).join('');
 
 // ── Barra de progreso de la mudanza (se calcula con los productos vendidos) ──
@@ -1024,7 +1024,7 @@ function goCat(id) {
 // Pestaña activa según el scroll (la última sección cuyo título ya pasó la barra)
 function updateActiveChip() {
   if (document.body.classList.contains('view-detail')) return;
-  const cats = [...document.querySelectorAll('.cat')];
+  const cats = [...document.querySelectorAll('.cat')].filter(c => catCount(c.id.replace('cat-', '')) > 0);
   if (!cats.length) return;
   let cur = cats[0];
   cats.forEach(c => { if (c.getBoundingClientRect().top <= 130) cur = c; });
