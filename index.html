@@ -1018,7 +1018,7 @@ products.forEach(p => {
   p.cat = c ? c.id : 'otros';
 });
 // Categorías con más productos primero (estable: empate = orden original)
-const catCount = id => products.filter(p => p.cat === id && !p.sold).length;
+const catCount = id => products.filter(p => p.cat === id && !p.sold && !p.combo).length; // los combos son promos: no cuentan
 CATS.sort((a, b) => catCount(b.id) - catCount(a.id));
 document.getElementById('grid').innerHTML = CATS.map(c => {
   const priceNum = p => +p.price.replace(/\D/g, '');
