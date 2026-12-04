@@ -402,6 +402,7 @@
     .card.sold .pw { opacity:0.55; }
     .pw-big { font-size:0.86rem; padding:6px 10px; }
     @media (max-width: 768px) { .card .pw { font-size:0.62rem; padding:2px 5px; } }
+    .p-note { font-size: 0.76rem; line-height: 1.35; color: #8a5a00; margin: 2px 0 4px; }
   </style>
 </head>
 <body>
@@ -523,10 +524,11 @@ const products = [
     price: "$800.000",
     badge: "good", badgeText: "Buen estado",
     power: ["info", "💻 Chip M1 · 8 GB · 256 GB"],
+    note: "La compu anda impecable. Tiene 2 teclas sueltas (flechas), pero funcionan",
     desc: "Chip Apple M1, 8 GB de RAM y 256 GB SSD. Pantalla Retina, batería y rendimiento excelentes.",
     about: "La MacBook Pro de 13\" con chip Apple M1 combina un rendimiento muy alto con una batería de larguísima duración. Es ideal para trabajar, estudiar, editar fotos y video o programar, y se mantiene rápida y silenciosa incluso con tareas pesadas.",
     features: ["Medidas: 30,41 cm de ancho × 21,24 cm de profundidad × 1,56 cm de alto · Peso: 1,4 kg", "Chip Apple M1 con CPU de 8 núcleos", "Pantalla Retina de 13,3\" (2560 × 1600) con True Tone y gama de colores amplia P3", "Touch Bar y Touch ID para desbloquear y pagar con la huella", "Hasta 20 horas de batería (reproducción de video, según Apple)", "2 puertos Thunderbolt / USB 4", "Cámara FaceTime HD y micrófonos de calidad de estudio", "Teclado retroiluminado Magic Keyboard"],
-    ours: ["Fue nuestra compañera de trabajo durante varios años", "Nuestra configuración: 8 GB de memoria RAM y 256 GB de SSD, color gris espacial", "Pantalla y batería impecables, y funciona genial", "!Tiene el desgaste normal de varios años de uso en la tapa", "!Tiene dos teclas sueltas: las flechas (el resto del teclado está bien)"],
+    ours: ["Fue nuestra compañera de trabajo durante varios años", "Nuestra configuración: 8 GB de memoria RAM y 256 GB de SSD, color gris espacial", "La computadora anda impecable: pantalla, batería y rendimiento", "!Tiene el desgaste normal de varios años de uso en la tapa", "!Tiene dos teclas sueltas, las flechas, pero funcionan (el resto del teclado está bien)"],
     images: [
       "macbook/1.jpeg",
       "macbook/WhatsApp Image 2026-06-29 at 13.28.22.jpeg",
@@ -849,24 +851,6 @@ const products = [
     stock: true
   },
   {
-    name: "COMBO Jardín Einhell: Cortacésped + Bordeadora + Sopladora de regalo",
-    price: "$600.000",
-    badge: "great", badgeText: "🎁 Sopladora de regalo",
-    power: ["ok", "🔋 2 baterías + cargador (cortacésped)"],
-    desc: "Cortacésped (con 2 baterías y cargador) + bordeadora (sin batería) y la sopladora eléctrica va de regalo.",
-    about: "El combo completo para mantener el jardín: cortás el pasto, prolijás los bordes y juntás las hojas. Pagás el cortacésped y la bordeadora, y la sopladora aspiradora trituradora te la regalamos.",
-    features: ["Cortacésped Einhell GE-CM 36/37 Li: 37 cm de corte y bolsa de 45 L", "Bordeadora Einhell GE-CT 18/28 Li: 28 cm de corte", "Sopladora aspiradora trituradora Einhell GC-EL 2500 E: 2500 W, eléctrica con cable", "Cortacésped y bordeadora usan el mismo sistema de baterías Power X-Change de 18 V"],
-    ours: ["Cortacésped y bordeadora: 10 meses de uso, en excelentísimo estado", "🔋 Cortacésped: viene con 2 baterías de 4,0 Ah y 1 cargador", "!Bordeadora: va SIN batería y SIN cargador propios (usa el mismo tipo de batería Power X-Change de 18 V del cortacésped)", "🔌 Sopladora: es eléctrica, se enchufa y no necesita batería", "La sopladora te la llevás de regalo 🎁"],
-    images: [
-      "combo/1.jpg",
-      "cortacesped/1.webp",
-      "bordeadora/1.jpg",
-      "sopladora/1.webp",
-    ],
-    combo: ["Cortacésped Inalámbrico", "Bordeadora Inalámbrica", "Sopladora Aspiradora"],
-    stock: true
-  },
-  {
     name: "COMBO Limpieza Robot: iRobot Roomba J7+ + Braava Jet M6",
     price: "$780.000",
     badge: "great", badgeText: "Combo 2 robots",
@@ -887,10 +871,11 @@ const products = [
     price: "$820.000",
     badge: "great", badgeText: "Combo con teclado",
     power: ["info", "⌨️ Mac + teclado numérico"],
+    note: "La compu anda impecable. Tiene 2 teclas sueltas (flechas), pero funcionan",
     desc: "MacBook Pro 13\" M1 (8 GB y 256 GB) junto con nuestro Magic Keyboard con teclado numérico.",
     about: "Una estación de trabajo lista para usar: la MacBook Pro con chip M1 y un teclado externo inalámbrico con números, ideal para escritorio.",
     features: ["MacBook Pro 13\" con chip Apple M1, 8 GB de RAM y 256 GB SSD", "Magic Keyboard Bluetooth gris espacial, en español, con teclado numérico"],
-    ours: ["MacBook: fue nuestra compañera de trabajo varios años; pantalla y batería impecables", "Teclado: tiene uso pero está muy bien tratado y funciona al 100 %", "!La MacBook tiene desgaste en la tapa", "!La MacBook tiene dos teclas sueltas, las flechas: con el teclado externo trabajás sin problema"],
+    ours: ["MacBook: fue nuestra compañera de trabajo varios años; pantalla y batería impecables", "Teclado: tiene uso pero está muy bien tratado y funciona al 100 %", "!La MacBook tiene desgaste en la tapa", "!La MacBook tiene dos teclas sueltas, las flechas, pero funcionan. La compu anda impecable"],
     images: [
       "combo/macbook.jpg",
       "macbook/1.jpeg",
@@ -964,6 +949,7 @@ function buildCard(p, idx) {
       <div class="price">${priceHTML(p)}</div>
       <div class="name">${p.name}</div>
       ${p.power ? `<span class="pw pw-${p.power[0]}">${p.power[1]}</span>` : ''}
+      ${p.note && !p.sold ? `<div class="p-note">⚠️ ${p.note}</div>` : ''}
       <span class="badge ${bc}">${p.badgeText}</span>
       ${p.sold ? '' : `<a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>`}
       ${p.sold ? '<span class="btn-sold">Vendido</span>' : `<a class="cta" href="${waLink(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 <span class="lg">Contactar por </span>WhatsApp</a>`}
@@ -1156,6 +1142,7 @@ function renderDetail(p) {
           <div class="d-cond">Usado · 1 unidad</div>
           <h1 class="d-title">${p.name}</h1>
           ${p.power ? `<span class="pw pw-${p.power[0]} pw-big">${p.power[1]}</span>` : ''}
+          ${p.note && !p.sold ? `<div class="p-note">⚠️ ${p.note}</div>` : ''}
           <span class="badge ${bc}">${p.badgeText}</span>
           <div class="d-price${p.sold?' sold':''}">${priceHTML(p)}</div>
           <p class="d-short">${p.desc}</p>
