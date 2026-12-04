@@ -900,6 +900,55 @@ const products = [
     ],
     combo: ["Apple Pencil", "Funda con Teclado"]
   },
+  {
+    name: "Tijera Podadora Extensible Gardena 12009-20 Bypass 65–90 cm",
+    price: "$90.000",
+    badge: "great", badgeText: "Casi nueva",
+    power: ["info", "✂️ Manual · brazos extensibles"],
+    desc: "Tijera de podar ramas Gardena 12009-20, de corte bypass y brazos extensibles de 65 a 90 cm.",
+    about: "Tijera podadora de dos manos para cortar ramas de árboles y arbustos. Los brazos se estiran para llegar más lejos y hacer más palanca, sin subirte a una escalera tan seguido.",
+    features: ["Medidas: de 65 a 90 cm de largo, con brazos telescópicos", "Corte bypass: dos hojas que se cruzan, ideal para ramas verdes", "Corta ramas de hasta 42 mm de diámetro", "Brazos de aluminio, livianos", "Hoja de acero con recubrimiento antiadherente", "Mangos con grip para un agarre cómodo", "Es manual: no usa batería"],
+    ours: ["Está casi nueva"],
+    images: [
+      "tijera-podadora/1.jpg",
+      "tijera-podadora/2.jpg",
+      "tijera-podadora/3.jpg",
+      "tijera-podadora/4.jpg",
+    ],
+    stock: true
+  },
+  {
+    name: "COMBO Jardín Gardena: Tijera Podadora Extensible + Pala Cuadrada",
+    price: "$160.000",
+    badge: "great", badgeText: "Combo jardín",
+    power: ["info", "🌿 2 herramientas manuales"],
+    desc: "La tijera podadora extensible y la pala cuadrada Gardena juntas.",
+    about: "Dos herramientas Gardena para mantener el jardín: la tijera para podar ramas y la pala para cavar y trasplantar.",
+    features: ["Tijera podadora bypass extensible de 65 a 90 cm: corta ramas de hasta 42 mm", "Pala cuadrada Gardena Ergoline de acero", "Son manuales: no usan batería"],
+    ours: ["Tijera podadora: está casi nueva", "Pala: pocos usos"],
+    images: [
+      "combo/jardin-gardena.jpg",
+      "tijera-podadora/1.jpg",
+      "pala/1.webp",
+    ],
+    combo: ["Pala Cuadrada", "Tijera Podadora"], stock: true
+  },
+  {
+    name: "COMBO Casa Nueva: Colchón y Sommier + Microondas",
+    price: "$300.000",
+    badge: "great", badgeText: "Combo mudanza",
+    power: ["ok", "🎁 Con almohadas, sábanas y cubre colchón"],
+    desc: "Colchón y sommier de 2 ½ plazas junto con el microondas Samsung con grill (sin el plato interior). Con regalos para la cama.",
+    about: "Pensado para quien se está mudando o armando su casa: dormir y cocinar resueltos de una sola vez.",
+    features: ["Colchón y sommier Multiflex Caribe Classic doble pillow top, 140 x 190 cm", "Microondas Samsung MG28F3K3T de 28 litros con grill y 900 W"],
+    ours: ["Colchón y sommier: los usamos solo 10 veces", "🎁 De regalo: 4 almohadas, un juego de sábanas y un cubre colchón", "!El microondas no tiene el plato de adentro (el plato giratorio)"],
+    images: [
+      "combo/casa-nueva.jpg",
+      "colchon/1.webp",
+      "microondas/1.webp",
+    ],
+    combo: ["Juego Colchón", "Microondas Samsung"], stock: true
+  },
 ];
 
 function slug(n) {
@@ -960,7 +1009,7 @@ function buildCard(p, idx) {
 
 const CATS = [
   { id: 'tecnologia',   name: 'Tecnología',        items: ['MacBook', 'iPhone', 'Apple Pencil', 'Funda con Teclado', 'Magic Keyboard', 'DJI', 'iMac'] },
-  { id: 'jardin',       name: 'Jardín',            items: ['Cortacésped', 'Bordeadora', 'Tijera Recortasetos', 'Pala Cuadrada', 'Extractor de Maleza', 'Juego 6 Sillas', 'Hidrolavadora', 'Sopladora'] },
+  { id: 'jardin',       name: 'Jardín',            items: ['Cortacésped', 'Bordeadora', 'Tijera Recortasetos', 'Tijera Podadora', 'Pala Cuadrada', 'Extractor de Maleza', 'Juego 6 Sillas', 'Hidrolavadora', 'Sopladora'] },
   { id: 'deportes',     name: 'Deportes y bicis',  items: ['Bicicleta'] },
   { id: 'hogar',        name: 'Hogar',             items: ['Cafetera', 'Roomba', 'Braava', 'Colchón', 'Lavarropas', 'Dispenser', 'Horno Eléctrico', 'Microondas'] },
 ];
