@@ -270,17 +270,13 @@
     .card .body { gap:8px; }
 
 
-    /* ── Categorías ── */
-    .chips { position:sticky; top:0; z-index:40; background:#fff; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0; overflow-x:auto; padding:0 12px; scrollbar-width:none; }
-    .chips::-webkit-scrollbar { display:none; }
-    .chips-in { display:flex; justify-content:center; gap:6px; margin:0 auto; width:max-content; min-width:100%; }
-    .chip { white-space:nowrap; background:none; border:none; box-shadow:none; border-radius:0; border-bottom:3px solid transparent; color:#666; padding:13px 16px 10px; font-size:0.9rem; font-weight:600; cursor:pointer; }
-    .chip:hover { color:#3483fa; }
-    .chip.active { color:#3483fa; border-bottom-color:#3483fa; }
-    .cat { max-width:1000px; margin:0 auto; scroll-margin-top:56px; }
-    .cat-title { font-size:1.2rem; font-weight:600; color:#333; padding:22px 12px 0; display:flex; align-items:baseline; gap:8px; }
-    .cat-title small { margin-left:auto; font-size:0.8rem; font-weight:400; color:#888; }
-    .cat .grid { padding-top:10px; }
+    /* ── Disponibles / vendidos ── */
+    .sec { max-width:1000px; margin:0 auto; }
+    .sec-title { font-size:1.2rem; font-weight:600; color:#333; padding:22px 12px 0; display:flex; align-items:baseline; gap:8px; }
+    .sec-title small { margin-left:auto; font-size:0.8rem; font-weight:400; color:#888; }
+    .sec .grid { padding-top:10px; }
+    .sec-sold { margin-top:28px; border-top:2px dashed #ccc; padding-top:4px; }
+    .sec-sold .sec-title { color:#888; }
 
     @media (max-width: 860px) {
       .d-main { grid-template-columns: 1fr; gap:12px; }
@@ -298,7 +294,6 @@
       header h1 { line-height: 1.25; }
       header p { font-size: 0.78rem; margin-top: 3px; }
       .mudanza { font-size: 0.66rem; padding: 3px 10px; margin-bottom: 6px; }
-      /* categorías */
       .info { padding: 0; }
       .progress, .retiro { margin-top: 8px; border-radius: 6px; }
       .r-row { padding: 8px 0; gap: 10px; }
@@ -319,11 +314,7 @@
       .retiro-title { padding: 9px 0; font-size: 0.82rem; }
       .retiro:not([open]) .r-hint { display: block; }
       .retiro[open] .retiro-title { padding-bottom: 6px; }
-      .chips { padding: 0 4px; }
-      .chips-in { justify-content: flex-start; gap: 0; }
-      .chip { padding: 12px 12px 9px; font-size: 0.84rem; }
-      .cat { scroll-margin-top: 48px; }
-      .cat-title { font-size: 1.05rem; padding: 16px 10px 0; }
+      .sec-title { font-size: 1.05rem; padding: 16px 10px 0; }
       /* 2 columnas, tarjetas compactas */
       .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px 10px; }
       .card { border-radius: 8px; }
@@ -403,6 +394,15 @@
     .pw-big { font-size:0.86rem; padding:6px 10px; }
     @media (max-width: 768px) { .card .pw { font-size:0.62rem; padding:2px 5px; } }
     .p-note { font-size: 0.76rem; line-height: 1.35; color: #8a5a00; margin: 2px 0 4px; }
+    /* ── Remate ── */
+    .remate { background:#fff4e5; border:1px solid #ffc97a; border-radius:10px; padding:10px 12px; margin-bottom:12px; text-align:center; line-height:1.45; }
+    .remate b { display:block; color:#c2410c; font-size:0.95rem; letter-spacing:0.3px; }
+    .remate span { font-size:0.78rem; color:#5f3b12; }
+    @media (max-width: 768px) { .remate { margin:0 6px 12px; } }
+    .pitch { font-size:0.76rem; line-height:1.4; color:#444; }
+    .pitch-big { font-size:0.95rem; font-weight:600; }
+    .p-ref { font-size:0.7rem; color:#777; }
+    @media (max-width: 768px) { .card .pitch { font-size:0.68rem; } .card .p-ref { font-size:0.62rem; } }
   </style>
 </head>
 <body>
@@ -413,6 +413,7 @@
   <p class="hero-story" id="hero-story">Nos mudamos y estamos vendiendo todo para poder hacerlo. Está todo usado pero muy cuidado (sin cajas), a precios de mudanza y con trato directo con nosotros. <span class="hide-m">Cuidamos cada cosa como si fuera nuestra (porque lo era 😄) y queremos que llegue a alguien que la disfrute tanto como nosotros. </span>¡Gracias por darnos una mano! 💛</p>
 
   <div class="info">
+    <div class="remate"><b>🔥 REMATE FINAL POR MUDANZA</b><span>Bajamos precios en lo último que queda. Una sola unidad de cada cosa: el primero que la reserva, se la lleva. Retiro en Escobar hasta el 15/12.</span></div>
     <div class="progress" id="progress" aria-live="polite"></div>
     <div class="retiro-line">
       <span>📍 <b><i class="hide-m">Retiro en </i>Escobar</b> hasta el 15/12</span>
@@ -427,7 +428,7 @@
   <span class="topbar-title" id="topbar-title"></span>
 </div></div>
 
-<div id="list"><nav class="chips" id="chips"><div class="chips-in" id="chips-in"></div></nav><div id="grid"></div></div>
+<div id="list"><div id="grid"></div></div>
 <main id="detail"></main>
 
 <footer>
@@ -474,7 +475,10 @@ const products = [
   },
   {
     name: "Apple Pencil 2da Generación",
-    price: "$100.000",
+    pitch: "Casi sin uso y sin marcas. Lo pegás al iPad y se carga solo.",
+    ref: "Nuevo: $389.990 en MacStation",
+    price: "$85.000",
+    was: "$100.000",
     badge: "great", badgeText: "Como nuevo",
     power: ["info", "✏️ Carga magnética en el iPad"],
     desc: "Compatible con iPad Pro y Air. Carga magnética, cambio de modo con doble toque.",
@@ -487,12 +491,13 @@ const products = [
   },
   {
     name: "Funda con Teclado — iPad Pro 11\"",
+    pitch: "Teclado con trackpad: tu iPad Pro 11\" se usa como una notebook. Prácticamente sin uso.",
     price: "$80.000",
     badge: "great", badgeText: "Como nuevo",
     power: ["info", "⌨️ Para iPad Pro 11\""],
     desc: "Funda inteligente con teclado integrado para iPad Pro 11\". Smart Connector, sin Bluetooth.",
     about: "Funda inteligente con teclado integrado para el iPad Pro de 11\". Convierte el iPad en una especie de notebook para escribir cómodo, y lo protege cuando lo llevás con vos.",
-    features: ["Teclado integrado de tamaño completo", "Se conecta por el Smart Connector: sin Bluetooth, sin cables y sin necesidad de cargarlo", "Cubre la pantalla y el dorso del iPad cuando no lo usás", "Para iPad Pro de 11\""],
+    features: ["Teclado integrado de tamaño completo", "Con trackpad integrado", "Se conecta por el Smart Connector: sin Bluetooth, sin cables y sin necesidad de cargarlo", "Cubre la pantalla y el dorso del iPad cuando no lo usás", "Para iPad Pro de 11\""],
     ours: ["Prácticamente sin uso", "Está impecable"],
     images: [
       "funda/1.jpeg",
@@ -542,7 +547,9 @@ const products = [
   },
   {
     name: "iRobot Roomba J7+",
-    price: "$500.000",
+    pitch: "Aspira y se vacía solo en su base. Lo usamos poco y funciona perfecto.",
+    price: "$450.000",
+    was: "$500.000",
     badge: "good", badgeText: "Buen estado",
     power: ["info", "🤖 Con base que la vacía sola"],
     desc: "Aspiradora robot con base de vaciado automático, detección de obstáculos y Wi-Fi.",
@@ -558,7 +565,9 @@ const products = [
   },
   {
     name: "iRobot Braava Jet M6",
-    price: "$400.000",
+    pitch: "Vos hacés otra cosa y el piso se trapea solo. Poco uso, funciona perfecto.",
+    price: "$320.000",
+    was: "$400.000",
     badge: "good", badgeText: "Buen estado",
     power: ["info", "💧 Robot que trapea"],
     desc: "Robot trapeador con Wi-Fi y mapeo inteligente. Ideal en combo con el Roomba.",
@@ -662,7 +671,10 @@ const products = [
   },
   {
     name: "Pala Cuadrada Gardena Ergoline — Acero",
-    price: "$100.000",
+    pitch: "Acero Gardena con pocos usos, a mucho menos de la mitad que nueva.",
+    ref: "Nueva: $199.172 en Grupo Rumbo",
+    price: "$75.000",
+    was: "$100.000",
     badge: "great", badgeText: "Poco uso",
     power: ["info", "🌱 Manual · de acero"],
     desc: "Pala cuadrada Gardena Ergoline de acero. Color gris. Ideal para jardinería.",
@@ -711,7 +723,9 @@ const products = [
   },
   {
     name: "Juego Colchón y Sommier Multiflex Caribe Classic Doble Pillow Top — 2 ½ Plazas (140x190)",
-    price: "$250.000",
+    pitch: "Usado solo 10 veces. Te llevás colchón, sommier, 4 almohadas, sábanas y cubre colchón.",
+    price: "$200.000",
+    was: "$250.000",
     badge: "great", badgeText: "🎁 Con regalos",
     power: ["ok", "🎁 Almohadas, sábanas y cubre colchón"],
     desc: "Colchón y sommier Multiflex Caribe Classic doble pillow top, 2 ½ plazas (140x190), blanco. De regalo: 4 almohadas, un juego de sábanas y un cubre colchón.",
@@ -857,7 +871,8 @@ const products = [
   },
   {
     name: "COMBO Limpieza Robot: iRobot Roomba J7+ + Braava Jet M6",
-    price: "$780.000",
+    pitch: "El dúo completo: uno aspira y el otro trapea. La limpieza, resuelta.",
+    price: "$690.000",
     badge: "great", badgeText: "Combo 2 robots",
     power: ["info", "🤖 Uno aspira, el otro trapea"],
     desc: "Los dos robots juntos: el Roomba J7+ aspira y la Braava Jet M6 trapea.",
@@ -873,7 +888,8 @@ const products = [
   },
   {
     name: "COMBO Kit iPad: Apple Pencil 2da Gen + Funda con Teclado iPad Pro 11\"",
-    price: "$150.000",
+    pitch: "Escribí, dibujá y tomá notas: el kit completo para tu iPad Pro 11\".",
+    price: "$140.000",
     badge: "great", badgeText: "Combo iPad",
     power: ["info", "✏️ Lápiz + funda con teclado"],
     desc: "Apple Pencil de 2da generación junto con la funda con teclado para iPad Pro 11\".",
@@ -927,6 +943,10 @@ products.filter(c => c.combo).forEach(c => {
   const ahorro = total - numPrice(c.price);
   if (ahorro > 0) { c.before = fmtPrice(total); c.save = fmtPrice(ahorro); c.off = Math.round(ahorro / total * 100); }
 });
+products.filter(p => !p.combo && p.was).forEach(p => {
+  const ahorro = numPrice(p.was) - numPrice(p.price);
+  p.before = p.was; p.save = fmtPrice(ahorro); p.off = Math.round(ahorro / numPrice(p.was) * 100);
+});
 const priceHTML = p => p.before
   ? `<span class="p-before">${p.before}</span><span class="p-now">${p.price} <em class="p-off">${p.off}% OFF</em></span><span class="p-save">Ahorrás ${p.save}</span>`
   : p.price;
@@ -954,6 +974,8 @@ function buildCard(p, idx) {
     <div class="body">
       <div class="price">${priceHTML(p)}</div>
       <div class="name">${p.name}</div>
+      ${p.pitch && !p.sold ? `<div class="pitch">${p.pitch}</div>` : ''}
+      ${p.ref && !p.sold ? `<div class="p-ref">${p.ref}</div>` : ''}
       ${p.power ? `<span class="pw pw-${p.power[0]}">${p.power[1]}</span>` : ''}
       ${p.note && !p.sold ? `<div class="p-note">⚠️ ${p.note}</div>` : ''}
       <span class="badge ${bc}">${p.badgeText}</span>
@@ -973,22 +995,21 @@ products.forEach(p => {
   const c = CATS.find(c => c.items.some(k => p.name.includes(k)));
   p.cat = c ? c.id : 'otros';
 });
-// Categorías con más productos primero (estable: empate = orden original)
-const catCount = id => products.filter(p => p.cat === id && !p.sold && !p.combo).length; // los combos son promos: no cuentan
-CATS.sort((a, b) => catCount(b.id) - catCount(a.id));
-document.getElementById('grid').innerHTML = CATS.map(c => {
-  const priceNum = p => +p.price.replace(/\D/g, '');
-  const list = products.map((p, i) => [p, i]).filter(([p]) => p.cat === c.id)
-    .sort((a, b) => (!!a[0].sold - !!b[0].sold) || (priceNum(a[0]) - priceNum(b[0]))); // disponibles primero, más barato primero
+// Listado: primero todo lo disponible, abajo lo vendido; en cada bloque, más barato primero
+const priceNum = p => +p.price.replace(/\D/g, '');
+document.getElementById('grid').innerHTML = [
+  { sold: false, cls: 'sec-available', name: '🔥 Remate final' },
+  { sold: true,  cls: 'sec-sold',      name: 'Ya vendidos' },
+].map(sec => {
+  const list = products.map((p, i) => [p, i]).filter(([p]) => !!p.sold === sec.sold)
+    .sort((a, b) => priceNum(a[0]) - priceNum(b[0]));
   if (!list.length) return '';
-  return `<section class="cat" id="cat-${c.id}">
-    <h2 class="cat-title">${c.name} <small>${catCount(c.id) === 0 ? 'todo vendido 🎉' : catCount(c.id) + (catCount(c.id) === 1 ? ' producto' : ' productos')}</small></h2>
+  const n = list.filter(([p]) => !p.combo).length; // los combos son promos: no cuentan
+  return `<section class="sec ${sec.cls}">
+    <h2 class="sec-title">${sec.name} <small>${n} ${n === 1 ? 'producto' : 'productos'}</small></h2>
     <div class="grid">${list.map(([p, i]) => buildCard(p, i)).join('')}</div>
   </section>`;
 }).join('');
-document.getElementById('chips-in').innerHTML = CATS
-  .filter(c => catCount(c.id) > 0) // sin disponibles: no va en la navegación, pero sigue en el listado
-  .map(c => `<button class="chip" data-cat="${c.id}" onclick="goCat('${c.id}')">${c.name}</button>`).join('');
 
 // ── Barra de progreso de la mudanza (se calcula con los productos vendidos) ──
 (function renderProgress() {
@@ -1023,32 +1044,6 @@ document.getElementById('chips-in').innerHTML = CATS
 
 document.getElementById('f-cta').href = 'https://wa.me/' + WP + '?text=' + encodeURIComponent('Hola! Vi tu publicación de la mudanza y quiero consultar por tus productos.');
 
-
-function goCat(id) {
-  document.getElementById('cat-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-// Pestaña activa según el scroll (la última sección cuyo título ya pasó la barra)
-function updateActiveChip() {
-  if (document.body.classList.contains('view-detail')) return;
-  const cats = [...document.querySelectorAll('.cat')].filter(c => catCount(c.id.replace('cat-', '')) > 0);
-  if (!cats.length) return;
-  let cur = cats[0];
-  cats.forEach(c => { if (c.getBoundingClientRect().top <= 130) cur = c; });
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = cats[cats.length - 1];
-  const id = cur.id.replace('cat-', '');
-  document.querySelectorAll('.chip').forEach(ch => {
-    const on = ch.dataset.cat === id;
-    if (on === ch.classList.contains('active')) return;
-    ch.classList.toggle('active', on);
-    if (on) {
-      const bar = document.getElementById('chips');
-      bar.scrollTo({ left: ch.offsetLeft - (bar.clientWidth - ch.offsetWidth) / 2, behavior: 'smooth' });
-    }
-  });
-}
-window.addEventListener('scroll', updateActiveChip, { passive: true });
-window.addEventListener('resize', updateActiveChip);
-updateActiveChip();
 
 function setSlide(g, n) {
   const imgs = g.querySelectorAll('img');
@@ -1151,6 +1146,8 @@ function renderDetail(p) {
           ${p.note && !p.sold ? `<div class="p-note">⚠️ ${p.note}</div>` : ''}
           <span class="badge ${bc}">${p.badgeText}</span>
           <div class="d-price${p.sold?' sold':''}">${priceHTML(p)}</div>
+          ${p.pitch && !p.sold ? `<p class="pitch pitch-big">🔥 ${p.pitch}</p>` : ''}
+          ${p.ref && !p.sold ? `<div class="p-ref">${p.ref} (consultado el 5/12)</div>` : ''}
           <p class="d-short">${p.desc}</p>
           ${p.stock ? '<div class="d-note">📷 Las fotos son ilustrativas del modelo. ¡Pedinos fotos reales por WhatsApp!</div>' : ''}
           ${p.sold ? '<span class="d-sold inline">Este producto ya fue vendido</span>' : `<a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}
