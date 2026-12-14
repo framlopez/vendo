@@ -353,14 +353,12 @@
     .progress .pg-title { font-size: 0.85rem; }
     .progress .pg-count { font-size: 0.78rem; }
     .progress .pg-track { height: 8px; margin: 7px 0 0; }
-    .retiro-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; font-size: 0.74rem; color: #666; }
-    .retiro-line b { color: #333; font-weight: 600; }
     i { font-style: normal; }
     @media (max-width: 768px) {
       header { padding: 18px 16px 14px; }
       .mudanza { margin-bottom: 6px; padding: 3px 10px; font-size: 0.66rem; }
       header h1 { font-size: 1.15rem; line-height: 1.3; }
-      .hide-m, .pg-d { display: none; }
+      .pg-d { display: none; }
       .info { margin: 16px -6px 0; }
       /* progreso: título arriba, barra + % abajo en un solo renglón */
       .progress { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title title" "track count"; align-items: center; gap: 8px 12px; }
@@ -368,10 +366,6 @@
       .progress .pg-title { grid-area: title; font-size: 0.8rem; }
       .progress .pg-count { grid-area: count; font-size: 0.74rem; white-space: nowrap; }
       .progress .pg-track { grid-area: track; margin: 0; height: 8px; }
-      /* retiro: una fila que se desliza de costado */
-      .retiro-line { flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 8px; margin: 14px -10px 0; padding: 12px 10px 2px; border-top: 1px solid #eee; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
-      .retiro-line::-webkit-scrollbar { display: none; }
-      .retiro-line span { flex: 0 0 auto; white-space: nowrap; background: #f5f5f5; border-radius: 99px; padding: 6px 11px; font-size: 0.72rem; scroll-snap-align: start; }
     }
     /* ── Precio con descuento (combo) ── */
     .p-before { display:block; font-size:0.62em; font-weight:400; color:#999; text-decoration:line-through; line-height:1.5; }
@@ -410,13 +404,8 @@
   <h1>¡Hola! Somos Nati y Fran 👋</h1>
 
   <div class="info">
-    <div class="remate"><b>🔥 REMATE FINAL POR MUDANZA</b><span>Bajamos precios en lo último que queda. Una sola unidad de cada cosa: el primero que la reserva, se la lleva. Retiro en Escobar hasta el 15/12.</span></div>
+    <div class="remate"><b>🔥 REMATE FINAL POR MUDANZA</b><span>Bajamos precios en lo último que queda. Una sola unidad de cada cosa: el primero que la reserva, se la lleva.</span></div>
     <div class="progress" id="progress" aria-live="polite"></div>
-    <div class="retiro-line">
-      <span>📍 <b><i class="hide-m">Retiro en </i>Escobar</b> hasta el 15/12</span>
-      <span>📍 <i class="hide-m">En </i><b>Villa del Parque</b> después</span>
-      <span>🚚 Si no, a coordinar</span>
-    </div>
   </div>
 </header>
 
@@ -1154,8 +1143,6 @@ function renderDetail(p) {
           <ul class="d-perks">
             ${p.stock ? '<li>📷 Las fotos son ilustrativas del modelo</li>' : '<li>✅ Lo tenemos tal como lo ves en las fotos</li>'}
             <li>🤝 Hablás directo con nosotros, Nati y Fran</li>
-            <li>📍 Lo retirás en Escobar hasta el 15/12, o en Villa del Parque después</li>
-            <li>🚚 Si no podés retirarlo, lo coordinamos con vos</li>
           </ul>
         </div>
       </div>
