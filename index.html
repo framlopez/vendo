@@ -995,14 +995,14 @@ products.forEach(p => {
   const c = CATS.find(c => c.items.some(k => p.name.includes(k)));
   p.cat = c ? c.id : 'otros';
 });
-// Listado: primero todo lo disponible, abajo lo vendido; en cada bloque, más barato primero
+// Listado: primero todo lo disponible, abajo lo vendido; en cada bloque, más caro primero
 const priceNum = p => +p.price.replace(/\D/g, '');
 document.getElementById('grid').innerHTML = [
   { sold: false, cls: 'sec-available', name: '🔥 Remate final' },
   { sold: true,  cls: 'sec-sold',      name: 'Ya vendidos' },
 ].map(sec => {
   const list = products.map((p, i) => [p, i]).filter(([p]) => !!p.sold === sec.sold)
-    .sort((a, b) => priceNum(a[0]) - priceNum(b[0]));
+    .sort((a, b) => priceNum(b[0]) - priceNum(a[0]));
   if (!list.length) return '';
   const n = list.filter(([p]) => !p.combo).length; // los combos son promos: no cuentan
   return `<section class="sec ${sec.cls}">
