@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nos mudamos — Vendemos todo</title>
+  <title>Nos mudamos — ¡Vendimos todo!</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #ebebeb; color: #111; }
@@ -162,7 +162,6 @@
     }
     .f-title { font-size: 1.05rem; font-weight: 600; color: #333; }
     .f-sub { font-size: 0.85rem; color: #666; margin: 4px 0 14px; }
-    .f-cta { max-width: 340px; margin: 0 auto; }
 
     /* ── Lightbox ── */
     .lb {
@@ -404,7 +403,7 @@
   <h1>¡Hola! Somos Nati y Fran 👋</h1>
 
   <div class="info">
-    <div class="remate"><b>🔥 REMATE FINAL POR MUDANZA</b><span>Bajamos precios en lo último que queda. Una sola unidad de cada cosa: el primero que la reserva, se la lleva.</span></div>
+    <div class="remate"><b>🎉 ¡VENDIMOS TODO!</b><span>Gracias a todos los que nos compraron, compartieron y nos dieron una mano con la mudanza. 💛</span></div>
     <div class="progress" id="progress" aria-live="polite"></div>
   </div>
 </header>
@@ -418,9 +417,8 @@
 <main id="detail"></main>
 
 <footer>
-  <p class="f-title">¿Te interesa algo? 🏡</p>
-  <p class="f-sub">Escribinos y lo coordinamos. ¡Cada compra nos acerca a la mudanza!</p>
-  <a class="cta f-cta" id="f-cta" href="https://wa.me/5491165582894" target="_blank" rel="noopener">💬 Contactar por WhatsApp</a>
+  <p class="f-title">¡Gracias! 💛</p>
+  <p class="f-sub">Ya no queda nada a la venta. Un abrazo, Nati y Fran.</p>
 </footer>
 
 <!-- Lightbox -->
@@ -434,7 +432,6 @@
 </div>
 
 <script>
-const WP = "5491165582894";
 function enc(p) { return p.startsWith('data:') ? p : p.split('/').map(encodeURIComponent).join('/'); }
 const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f1f1f1"/><g fill="none" stroke="#bbb" stroke-width="10" stroke-linejoin="round"><rect x="130" y="145" width="140" height="110" rx="14"/><circle cx="200" cy="200" r="30"/></g><text x="200" y="305" font-family="-apple-system,Segoe UI,sans-serif" font-size="22" fill="#999" text-anchor="middle">Foto próximamente</text></svg>');
 
@@ -487,6 +484,7 @@ const products = [
     about: "Funda inteligente con teclado integrado para el iPad Pro de 11\". Convierte el iPad en una especie de notebook para escribir cómodo, y lo protege cuando lo llevás con vos.",
     features: ["Teclado integrado de tamaño completo", "Con trackpad integrado", "Se conecta por el Smart Connector: sin Bluetooth, sin cables y sin necesidad de cargarlo", "Cubre la pantalla y el dorso del iPad cuando no lo usás", "Para iPad Pro de 11\""],
     ours: ["Prácticamente sin uso", "Está impecable"],
+    sold: true,
     images: [
       "funda/1.jpeg",
       "funda/WhatsApp Image 2026-06-29 at 12.56.18.jpeg",
@@ -502,6 +500,7 @@ const products = [
     about: "Cafetera superautomática que muele el grano, prepara la bebida y se limpia casi sola. Con un toque tenés espresso, café largo o café con leche espumada, sin tubos de leche difíciles de limpiar.",
     features: ["Medidas aprox. (serie 5500, según Philips): 24,6 cm de ancho × 37,2 cm de alto × 43,3 cm de profundidad · Peso: unos 8 kg", "Sistema de leche LatteGo: solo dos piezas, sin tubos, se enjuaga en segundos", "Molinillo 100 % cerámico con 12 niveles de molienda", "Filtro AquaClean para tomar agua filtrada y espaciar el descalcificado", "Pantalla con selección de bebidas en un toque", "Bomba de 15 bar de presión"],
     ours: ["La usamos a diario durante un tiempo, pero siempre bien mantenida", "Funciona como el primer día", "Incluye todos los accesorios originales"],
+    sold: true,
     images: [
       "cafetera/1.jpeg",
       "cafetera/WhatsApp Image 2026-06-29 at 13.22.42.jpeg",
@@ -671,6 +670,7 @@ const products = [
     about: "Pala de jardín de la línea ErgoLine de Gardena, pensada para cavar y trasplantar con menos esfuerzo. Su diseño ergonómico cuida la espalda y las manos en trabajos largos.",
     features: ["Hoja cuadrada de acero, buena para remover y trasplantar tierra", "Mango en D ancho que se agarra cómodo con ambas manos", "Reposapiés ancho con perfil especial para apoyar el pie y hundir la pala sin esfuerzo", "Línea ErgoLine de Gardena", "Color gris"],
     ours: ["Pocos usos"],
+    sold: true,
     images: [
       "pala/1.webp",
       "pala/2.webp",
@@ -924,7 +924,6 @@ products.filter(p => !p.combo && p.was).forEach(p => {
 const priceHTML = p => p.before
   ? `<span class="p-before">${p.before}</span><span class="p-now">${p.price} <em class="p-off">${p.off}% OFF</em></span><span class="p-save">Ahorrás ${p.save}</span>`
   : p.price;
-const waLink = p => `https://wa.me/${WP}?text=` + encodeURIComponent(`Hola Nati y Fran! Me interesa "${p.name}". ¿Sigue disponible?`);
 
 function buildCard(p, idx) {
   const single = p.images.length === 1;
@@ -954,7 +953,7 @@ function buildCard(p, idx) {
       ${p.note && !p.sold ? `<div class="p-note">⚠️ ${p.note}</div>` : ''}
       <span class="badge ${bc}">${p.badgeText}</span>
       ${p.sold ? '' : `<a class="btn-detail" href="#/${p.slug}" onclick="event.stopPropagation(); listScroll = window.scrollY">🔍 Ver detalle<span class="lg"> y fotos</span></a>`}
-      ${p.sold ? '<span class="btn-sold">Vendido</span>' : `<a class="cta" href="${waLink(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 <span class="lg">Contactar por </span>WhatsApp</a>`}
+      <span class="btn-sold">Vendido</span>
     </div>
   </div>`;
 }
@@ -1003,8 +1002,8 @@ document.getElementById('grid').innerHTML = [
   const el = document.getElementById('progress');
   el.innerHTML = `
     <div class="pg-top">
-      <span class="pg-title">🏡 Ayudanos a vender todo para poder mudarnos</span>
-      <span class="pg-count"><b style="color:#00a650">${pct}%</b><span class="pg-d"> · ${sold} de ${total} vendidos</span> · quedan ${left}</span>
+      <span class="pg-title">${left ? '🏡 Ayudanos a vender todo para poder mudarnos' : '🏡 ¡Listo, nos mudamos!'}</span>
+      <span class="pg-count"><b style="color:#00a650">${pct}%</b><span class="pg-d"> · ${sold} de ${total} vendidos</span>${left ? ` · quedan ${left}` : ''}</span>
     </div>
     <div class="pg-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso de ventas">
       <div class="pg-fill" id="pg-fill"></div>
@@ -1016,7 +1015,6 @@ document.getElementById('grid').innerHTML = [
   }, 80);
 })();
 
-document.getElementById('f-cta').href = 'https://wa.me/' + WP + '?text=' + encodeURIComponent('Hola! Vi tu publicación de la mudanza y quiero consultar por tus productos.');
 
 
 function setSlide(g, n) {
@@ -1104,7 +1102,7 @@ function renderDetail(p) {
       <div><div class="mp">${x.before ? `<small class="p-before">${x.before}</small> ` : ''}${x.price}</div><div class="mn">${x.name}</div></div>
     </div>`).join('');
   document.getElementById('detail').innerHTML = `
-    <div class="buybar"><span class="bp">${p.before ? `<small class="p-before">${p.before}</small>` : ''}${p.price}</span>${p.sold ? '<span class="d-sold" style="flex:1">Vendido</span>' : `<a href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}</div>
+    <div class="buybar"><span class="bp">${p.before ? `<small class="p-before">${p.before}</small>` : ''}${p.price}</span><span class="d-sold" style="flex:1">Vendido</span></div>
     <div class="d-box">
       <div class="d-main">
         ${p.noPhoto ? '<div></div>' : `<div class="d-thumbs">${thumbs}</div>`}
@@ -1123,11 +1121,10 @@ function renderDetail(p) {
           ${p.pitch && !p.sold ? `<p class="pitch pitch-big">🔥 ${p.pitch}</p>` : ''}
           ${p.ref && !p.sold ? `<div class="p-ref">${p.ref} (consultado el 5/12)</div>` : ''}
           <p class="d-short">${p.desc}</p>
-          ${p.stock ? '<div class="d-note">📷 Las fotos son ilustrativas del modelo. ¡Pedinos fotos reales por WhatsApp!</div>' : ''}
-          ${p.sold ? '<span class="d-sold inline">Este producto ya fue vendido</span>' : `<a class="d-buy inline" href="${waLink(p)}" target="_blank" rel="noopener">💬 Consultar por WhatsApp</a>`}
+          ${p.stock ? '<div class="d-note">📷 Las fotos son ilustrativas del modelo.</div>' : ''}
+          <span class="d-sold inline">Este producto ya fue vendido</span>
           <ul class="d-perks">
             ${p.stock ? '<li>📷 Las fotos son ilustrativas del modelo</li>' : '<li>✅ Lo tenemos tal como lo ves en las fotos</li>'}
-            <li>🤝 Hablás directo con nosotros, Nati y Fran</li>
           </ul>
         </div>
       </div>
@@ -1163,7 +1160,7 @@ function route() {
     window.scrollTo(0, 0);
   } else {
     document.body.classList.remove('view-detail');
-    document.title = 'Nos mudamos — Vendemos todo';
+    document.title = 'Nos mudamos — ¡Vendimos todo!';
     window.scrollTo(0, listScroll);
   }
 }
